@@ -1346,6 +1346,24 @@
         .card { background: #1f3d2df2 }
         .leaf { opacity: .75 }
         .card:has(.mochi-l) { margin-top: 14vh }
+        .pn .tab, .chips .tab { font: 800 14px Nunito, sans-serif !important; padding: 8px 14px }
+        .amt div { gap: 6px }
+        .amt input { width: auto; min-width: 2ch; max-width: 75%; text-align: left }
+        .qgrid small { display: block; font: 800 10.5px Nunito, sans-serif; color: #565e52 }
+        .bub.sm { width: 30px; height: 30px; border-radius: 11px; font-size: 15px; box-shadow: none }
+        .row > .bub + .g1 h2 { margin: 0 }
+        select { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%23bcd0c0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px }
+        .pn select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5' fill='none' stroke='%23565e52' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") }
+        input[type=date]::-webkit-calendar-picker-indicator, input[type=month]::-webkit-calendar-picker-indicator { opacity: 1; width: 20px; height: 20px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23bcd0c0' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='4'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/g%3E%3C/svg%3E") center/20px no-repeat }
+        .pn input[type=date]::-webkit-calendar-picker-indicator { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23565e52' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='4'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/g%3E%3C/svg%3E") }
+        ::placeholder { color: var(--mu); opacity: 1 }
+        main:has(.mochi-l) { min-height: 100vh; display: grid; align-content: center }
+        main:has(.mochi-l) .card { margin-top: 0 }
+        .bt.on { border-color: var(--ac); background: #f3dc8f1f }
+        .leaf.l { left: max(-34px, calc(50% - 330px)) }
+        .leaf.r { right: max(-14px, calc(50% - 330px)) }
+        .leaf.b { left: max(-22px, calc(50% - 318px)); top: auto; bottom: 150px; width: 70px; height: 100px; rotate: 18deg; animation-duration: 9s; transform-origin: 0 100% }
+        .leaf.t { right: max(-20px, calc(50% - 320px)); top: 34vh; width: 64px; height: 92px; animation-duration: 8s; transform-origin: 100% 100% }
     </style>
 </head>
 
@@ -1461,6 +1479,8 @@
     </nav>
     <svg class="leaf l" viewBox="0 0 160 230" aria-hidden="true"><use href="#branch" width="160" height="230"/></svg>
     <svg class="leaf r" viewBox="0 0 160 230" aria-hidden="true"><use href="#branch" width="160" height="230" transform="scale(-1 1) translate(-160 0)"/></svg>
+    <svg class="leaf b" viewBox="0 0 160 230" aria-hidden="true"><use href="#branch" width="160" height="230"/></svg>
+    <svg class="leaf t" viewBox="0 0 160 230" aria-hidden="true"><use href="#branch" width="160" height="230" transform="scale(-1 1) translate(-160 0)"/></svg>
     <div id="md" hidden>
         <div class="bk" data-a="close"></div>
         <div class="pn" id="pn"></div>
@@ -1477,7 +1497,7 @@
         const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         const fm = n => (n < 0 ? '-' : '') + 'CHF ' + Math.abs(n).toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), sh0 = n => Math.round(Math.abs(n)).toLocaleString('de-CH');
         const S = { tab: 'tx', rng: 'm', d: new Date(), f: '', tx: [], m: null, open: {}, ri: 0 };
-        const GN = { i: 'Income', a: 'Fixed Expenses', v: 'Variable & Daily', '?': 'Uncategorized' }, GC = { a: '#5f9be8', v: '#ff9a3d', '?': '#8e939d' };
+        const GN = { i: 'Income', a: 'Fixed Expenses', v: 'Variable & Daily', '?': 'Uncategorized' }, GC = { a: '#bcd9ec', v: '#f6c9a6', '?': '#bcd0c0' };
         const EM = ['🏠', '🛒', '🍜', '🌿', '🚌', '🎨', '🎟️', '🕯️', '🛍️', '📚', '💼', '🏛️', '🔁', '✈️', '🎁', '🐶', '💊', '☕', '🎮', '💡'];
         const SEED = [['i', 'Job', '💼', '#5fd3a0'], ['i', 'Side Job', '🛠️', '#7fd1ff'], ['i', 'Friends & Family', '🫶', '#ffb3c7'],
         ['a', 'Taxes', '🏛️', '#c9a7ff'], ['a', 'Subscriptions', '🔁', '#ff9d6c'], ['a', 'Transportation', '🚆', '#6cb8ff'],
@@ -1490,7 +1510,7 @@
             goals: [['Emergency Fund', '🛟', 5000], ['Pillar 3a', '🏔️', 7000], ['Vacation & Goals', '🌴', 3000]].map(([n, i, t], k) => ({ id: 'g' + k, n, i, t, img: '', c: [] }))
         });
         const cat = id => S.m.cats.find(c => c.id === id) || { id: '', n: 'Uncategorized', i: '❔', c: '#8e939d', g: '?', s: [] };
-        const plain = h => `<section class="plain">${h}</section>`; const tn = c => `style="background:${c.c}1f;border-color:${c.c}38"`; const bub = c => { const k = icn(c); return `<i class="bub" style="background:color-mix(in srgb,${c.c} 42%,#f4ecdb)">${k ? `<svg aria-hidden="true"><use href="#i-${k}"/></svg>` : c.i}</i>` }, card = h => `<section class="card">${h}</section>`;
+        const plain = h => `<section class="plain">${h}</section>`; const tn = c => `style="background:#24452f;border-color:#ffffff14"`; const bub = c => { const k = icn(c); return `<i class="bub" style="background:color-mix(in srgb,${c.c} 42%,#f4ecdb)">${k ? `<svg aria-hidden="true"><use href="#i-${k}"/></svg>` : c.i}</i>` }, card = h => `<section class="card">${h}</section>`;
         const sum = (a, f) => a.reduce((s, x) => s + f(x), 0), sp = (id, ym) => -sum(S.tx.filter(t => t.cat == id && !t.ex && pk(t.date) == ym), t => t.amt);
         const bc = (a, p) => a > p ? 'var(--r)' : p > 0 && a >= p * .85 ? 'var(--am)' : 'var(--g)'; const nx = ym => { let [y, m] = ym.split('-').map(Number); return m == 12 ? (y + 1) + '-01' : y + '-' + pad(m + 1) };
         const addm = (ds, n) => { const d = new Date(ds + 'T12:00'); d.setMonth(d.getMonth() + n); return iso(d) }, addd = (ds, n) => { const d = new Date(ds + 'T12:00'); d.setDate(d.getDate() + n); return iso(d) };
@@ -1509,7 +1529,7 @@
         function shift(k, m) { const d = S.d; if (m == 'w') d.setDate(d.getDate() + 7 * k); else { const [y, mo] = pm0(d); S.d = m == 'm' ? new Date(y, mo + k, SD()) : new Date(y + k, 0, SD()) } }
         const nav = () => '';
         const lum = h => { const n = parseInt(h.slice(1), 16), f = v => (v /= 255) <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255) };
-        const DT = { tx: '#8a9a5b', rep: '#e8c547', sub: '#3b6fd1', bud: '#f08a3c', sav: '#e879a6' }, tcol = t => (S.m && S.m.tabc && S.m.tabc[t]) || DT[t] || '#2b2f36';
+        const DT = { tx: '#2f6b45', rep: '#e8c547', sub: '#3b6fd1', bud: '#f08a3c', sav: '#e879a6' }, tcol = t => (S.m && S.m.tabc && S.m.tabc[t]) || DT[t] || '#2b2f36';
         const hd = t => { const rt = S.tab == 'tx' || S.tab == 'rep' || S.tab == 'bud', m = rt ? S.rng : 'm'; return `<header class="th"><div class="hrow"><div class="ttl">${rt ? `<div class="mv"><button data-a="sh" data-k="-1" data-m="${m}" aria-label="Previous">‹</button><b data-a="pick">${lab(m)} ▾</b><button data-a="sh" data-k="1" data-m="${m}" aria-label="Next">›</button></div>` : ''}<h1>${t}</h1></div><div class="hr">${S.tab == 'tx' ? `<button class="ic${S.f || S.fs || S.q ? ' on' : ''}" data-a="flt" aria-label="Filter and search">${FI}</button>` : ''}<button class="ic" data-a="tab" data-v="${S.tab == 'set' ? 'tx' : 'set'}" aria-label="${S.tab == 'set' ? 'Close settings' : 'Settings'}">${S.tab == 'set' ? '✕' : '<svg aria-hidden="true"><use href="#n-gear"/></svg>'}</button></div>${S.tab != 'tx' ? '<svg class="mons bob" aria-hidden="true"><use href="#monstera"/></svg>' : ''}</div>${rt ? `<div class="seg sm">${['w', 'm', 'y'].map(x => `<button data-a="rng" data-v="${x}" class="${S.rng == x ? 'on' : ''}">${{ w: 'Week', m: 'Month', y: 'Year' }[x]}</button>`).join('')}</div>` : ''}</header>` };
         const ym = () => { const [y, m] = pm0(S.d); return y + '-' + pad(m + 1) };
 
@@ -1582,14 +1602,14 @@
                 const gc = S.m.goals.map((g, i) => [{ n: g.n, c: gcol(g, i) }, sum(g.c.filter(c => !c.o && c.a > 0 && c.d >= a && c.d <= b), c => c.a)]).filter(x => x[1] > 0), gt = sum(gc, x => x[1]), f = gt > sv ? sv / gt : 1, k = gc.map(([c, v]) => [c, v * f]), rest = sv - gt * f;
                 if (rest > .005) k.push([{ n: 'Left in account', c: '#62d6a4' }, rest]); mids.push({ n: 'Saved', c: '#62d6a4', v: sv, k })
             }
-            const K = 260 / tot, W = 200, HH = 40, SL = 42, poly = (x1, y1, x2, y2, h, c) => { const m = (x1 + x2) / 2; return `<path d="M${x1},${y1}C${m},${y1} ${m},${y2} ${x2},${y2}V${y2 + h}C${m},${y2 + h} ${m},${y1 + h} ${x1},${y1 + h}Z" fill="${c}" fill-opacity=".4"/>` };
+            const K = 260 / tot, W = 200, HH = 40, SL = 42, poly = (x1, y1, x2, y2, h, c) => { const m = (x1 + x2) / 2; return `<path d="M${x1},${y1}C${m},${y1} ${m},${y2} ${x2},${y2}V${y2 + h}C${m},${y2 + h} ${m},${y1 + h} ${x1},${y1 + h}Z" style="fill:color-mix(in srgb,${c} 45%,#f4ecdb)" fill-opacity=".5"/>` };
             let o = '', L = '', yl = 0, ym = 0, yr = 0;
             mids.forEach(m => {
-                const h = Math.max(m.v * K, 2); o += poly(8, yl, 80, ym, h, m.c) + `<rect x="80" y="${ym}" width="8" height="${h}" rx="2" fill="${m.c}"/>`;
-                L += `<div class="fl-h" style="top:${yr}px;height:${HH}px"><div><b style="color:${m.c}">${esc(m.n)}</b><span>${fm(m.v)}</span></div></div>`; yr += HH; let yo = ym;
+                const h = Math.max(m.v * K, 2); o += poly(8, yl, 80, ym, h, m.c) + `<rect x="80" y="${ym}" width="8" height="${h}" rx="2" style="fill:color-mix(in srgb,${m.c} 60%,#f4ecdb)"/>`;
+                L += `<div class="fl-h" style="top:${yr}px;height:${HH}px"><div><b style="color:color-mix(in srgb,${m.c} 70%,#f4ecdb)">${esc(m.n)}</b><span>${fm(m.v)}</span></div></div>`; yr += HH; let yo = ym;
                 m.k.sort((p, q) => q[1] - p[1]).forEach(([c, v]) => {
                     const hh = Math.max(v * K, 2), sl = Math.max(hh + 8, SL), by = yr + (sl - hh) / 2;
-                    o += poly(88, yo, W - 8, by, hh, c.c) + `<rect x="${W - 8}" y="${by}" width="8" height="${hh}" rx="2" fill="${c.c}"/>`;
+                    o += poly(88, yo, W - 8, by, hh, c.c) + `<rect x="${W - 8}" y="${by}" width="8" height="${hh}" rx="2" style="fill:color-mix(in srgb,${c.c} 60%,#f4ecdb)"/>`;
                     L += `<div class="fl-r" style="top:${yr}px;height:${sl}px"><div><b>${esc(c.n)}</b><span>${fm(v)}</span></div></div>`; yo += hh; yr += sl
                 });
                 yl += h; ym += h + 14; yr += 12
@@ -1652,8 +1672,8 @@
             };
             const cs = S.m.cats.filter(c => c.g != 'i'), rows = cs.filter(c => !inP(c.id)).map(rowOf).join('');
             let pb = ''; if (pool) {
-                const mem = cs.filter(c => inP(c.id)), pa = sum(mem, c => spent(c.id)), pp = sc(pool.a), av = avg(mem.map(c => c.id)), pc = { c: '#8a9a5b' }; P += pp;
-                pb = `<div class="row tint" ${tn(pc)} data-a="bpool"><i class="bub" style="background:#8a9a5b40;color:#8a9a5b">🧺</i><div class="g1"><b>Flexible pool</b><div class="bar"><i style="width:${pp > 0 ? Math.min(100, pa / pp * 100) : pa > 0 ? 100 : 0}%;background:${bc(pa, pp)}"></i></div><small>Spent ${fm(pa)}${avT(av)}</small></div><div style="text-align:right"><span class="pill" style="padding:4px 10px">${fm(pp)}</span><small class="${pp - pa < 0 ? 'r' : ''}">${fm(pp - pa)} left</small></div></div><div class="pm-in">${mem.map(rowOf).join('')}</div>`
+                const mem = cs.filter(c => inP(c.id)), pa = sum(mem, c => spent(c.id)), pp = sc(pool.a), av = avg(mem.map(c => c.id)), pc = { c: '#9cc59a' }; P += pp;
+                pb = `<div class="row tint" ${tn(pc)} data-a="bpool"><i class="bub" style="background:#cfe3c4">🧺</i><div class="g1"><b>Flexible pool</b><div class="bar"><i style="width:${pp > 0 ? Math.min(100, pa / pp * 100) : pa > 0 ? 100 : 0}%;background:${bc(pa, pp)}"></i></div><small>Spent ${fm(pa)}${avT(av)}</small></div><div style="text-align:right"><span class="pill" style="padding:4px 10px">${fm(pp)}</span><small class="${pp - pa < 0 ? 'r' : ''}">${fm(pp - pa)} left</small></div></div><div class="pm-in">${mem.map(rowOf).join('')}</div>`
             }
             const inc = sc(S.m.inc || 0), gl = S.m.goals.filter(g => g.m > 0), GP = sum(gl, g => sc(g.m)), fr = inc - P - GP, sg2 = n => (n < 0 ? '-' : '') + sh0(n), gdone = g => sum(g.c.filter(c => !c.o && c.a > 0 && rg({ date: c.d })), c => c.a);
             const SC = '#ff9d6c', GC2 = '#c9a7ff', FC = '#62d6a4', dot = c => `<span style="width:14px;height:14px;border-radius:50%;background:${c};flex:none"></span>`;
@@ -1670,7 +1690,7 @@
         function vSav() {
             const m = ym(), left = sum(S.tx.filter(t => pk(t.date) == m && !t.ex), t => t.amt) - sum(S.m.goals.flatMap(g => g.c).filter(c => pk(c.d) == m && !c.tx && !c.o), c => c.a);
             const B = bal(), FG = '#62d6a4', seg = a => `<div style="display:flex;gap:3px;height:26px;margin:12px 0 14px">${a.filter(x => x.v > 0).map(x => `<i style="flex:${x.v};background:${x.c};border-radius:9px;min-width:8px"></i>`).join('')}</div>`,
-                li = x => `<div class="row"><span style="width:14px;height:14px;border-radius:50%;background:${x.c};flex:none"></span><b class="g1">${x.i ? x.i + ' ' : ''}${esc(x.n)}${x.out ? ' <small style="display:inline">· to pay</small>' : ''}</b><b>${sh0(x.v)}</b></div>`;
+                li = x => `<div class="row"><span style="width:14px;height:14px;border-radius:50%;background:${x.c};flex:none"></span><b class="g1" style="display:flex;align-items:center;gap:8px">${x.i ? `<i class="bub sm" style="background:color-mix(in srgb,${x.c} 45%,#f4ecdb)">${x.i}</i>` : ''}${esc(x.n)}${x.out ? ' <small style="display:inline">· to pay</small>' : ''}</b><b>${sh0(x.v)}</b></div>`;
             const jars = S.m.goals.map((g, i) => ({ n: g.n, i: g.i, v: sum(g.c, c => c.a), c: gcol(g, i), out: !!g.out })).filter(x => Math.abs(x.v) > .005);
             let top;
             if (B == null) top = card(`<small>Tell me what’s in your account today and I’ll keep track from there.</small><button class="pill p" data-a="bal" style="display:block;margin:10px auto 0">Set my balance</button>`);
@@ -1683,7 +1703,7 @@
                 + card(`<small>Unallocated this month</small><h2 class="${left < 0 ? 'r' : 'g'}">${fm(left)}</h2><small>Income minus spending minus money already set aside.</small>`)
                 + S.m.goals.map((g, gi) => {
                     const s = sum(g.c, c => c.a); let run = 0; const tl = g.c.map((c, i) => ({ ...c, i })).sort((a, b) => a.d.localeCompare(b.d)).map(c => ({ ...c, run: run += c.a })).reverse();
-                    return card(`<div class="cov" style="${g.img ? `background-image:url(${g.img})` : ''}">${g.img ? '' : g.i}</div><div class="row" data-a="eg" data-id="${g.id}"><div class="g1"><h2>${g.i} ${esc(g.n)}</h2><small>${fm(s)} of ${fm(g.t)}${g.out ? ' · to pay out' : ''}</small>${g.due ? `<small>${sugg(g)}</small>` : ''}</div><b>${g.t ? Math.round(s / g.t * 100) : 0}%</b></div><div class="bar"><i style="width:${g.t ? Math.min(100, s / g.t * 100) : 0}%"></i></div>
+                    return card(`<div class="cov" style="${g.img ? `background-image:url(${g.img})` : ''}">${g.img ? '' : g.i}</div><div class="row" data-a="eg" data-id="${g.id}"><i class="bub" style="background:color-mix(in srgb,${gcol(g, gi)} 45%,#f4ecdb)">${g.i}</i><div class="g1"><h2>${esc(g.n)}</h2><small>${fm(s)} of ${fm(g.t)}${g.out ? ' · to pay out' : ''}</small>${g.due ? `<small>${sugg(g)}</small>` : ''}</div><b>${g.t ? Math.round(s / g.t * 100) : 0}%</b></div><div class="bar"><i style="width:${g.t ? Math.min(100, s / g.t * 100) : 0}%"></i></div>
 <button class="pill p" data-a="cn" data-g="${g.id}" style="margin:6px 0">＋ Add money</button>${gi > 0 ? `<button class="pill" data-a="gmv" data-id="${g.id}" data-d="-1" style="margin:6px 0 6px 6px">▲ up</button>` : ''}${gi < S.m.goals.length - 1 ? `<button class="pill" data-a="gmv" data-id="${g.id}" data-d="1" style="margin:6px 0 6px 6px">▼ down</button>` : ''}<div class="tl">${tl.slice(0, 8).map(c => `<div data-a="cn" data-g="${g.id}" data-i="${c.i}"><span>${c.d}${c.o ? ' · opening balance' : ''}</span><span class="${c.a < 0 ? 'r' : 'g'}">${c.a > 0 ? '+' : ''}${fm(c.a)} <small style="display:inline">→ ${fm(c.run)}</small></span></div>`).join('') || '<small>No contributions yet.</small>'}</div>`)
                 }).join('')
                 + '<div class="act"><button class="pill" data-a="eg">＋ New goal</button></div>'
@@ -1824,7 +1844,7 @@ ${c.g != 'i' ? `<select id="cg"><option value="a" ${c.g == 'a' ? 'selected' : ''
             sheet(`<div class="row2" style="align-items:center"><button class="ic" data-a="close" aria-label="Close">✕</button><div class="seg" style="flex:1"><button data-a="tty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="tty" data-v="i" class="${i ? 'on' : ''}">Income</button></div></div>
 ${X.rv ? `<div class="rv" id="rv"><small>${X.orig.date} · ${S.tx.filter(t => !t.rev).length} to review</small><b>${esc(X.orig.desc)}</b><small>Swipe right to approve · left to skip</small></div>` : ''}
 <div class="fhd">${X.cat ? bub(k) : '<i class="bub more">?</i>'}<select id="fc" aria-label="Category"><option value="">Choose category…</option>${gs.map(g => `<optgroup label="${GN[g]}">${cs.filter(c => c.g == g).map(c => `<option value="${c.id}" ${c.id == X.cat ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select></div>
-<div class="amt ${i ? 'inc' : 'exp'}"><div><span>CHF</span><input id="fa" type="number" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount" value="${X.amt}"></div></div>
+<div class="amt ${i ? 'inc' : 'exp'}"><div><span>CHF</span><input id="fa" type="number" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount" value="${X.amt}" style="width:${String(X.amt || 0).length + .6}ch"></div></div>
 <div id="bar">${barHtml()}</div>
 ${X.cat ? `<div class="lb">Subcategory</div><div class="chips">${k.s.map(s => `<button data-a="ts" data-v="${esc(s)}" class="tab ${s == X.sub ? 'on' : ''}">${esc(s)}</button>`).join('')}<button data-a="ns" class="tab">＋ Sub</button></div>` : ''}
 <div class="lb">Description</div><input id="fn" placeholder="What was it?" value="${esc(X.desc)}">
@@ -1857,7 +1877,7 @@ ${m == 'm' ? `<div class="mv"><button data-a="py" data-k="-1">‹</button><b>${y
             pick: () => { S.py = S.rng == 'y' && (S.tab == 'tx' || S.tab == 'rep' || S.tab == 'bud') ? pm0(S.d)[0] : lbl(pm0(S.d))[0]; pick() }, pmode: e => { S.rng = e.dataset.v; render(); pick() }, pq: e => { S.d = new Date(); if (S.tab == 'tx' || S.tab == 'rep' || S.tab == 'bud') S.rng = e.dataset.v; render(); H.close() },
             py: e => { S.py += +e.dataset.k; pick() }, pm: e => { const [u, v] = unl(S.py, +e.dataset.i); S.d = new Date(u, v, SD()); render(); H.close() }, pyr: e => { S.d = new Date(+e.dataset.v, 0, SD()); S.rng = 'y'; render(); H.close() }
         });
-        document.addEventListener('input', e => { if (e.target.id == 'fa' || e.target.id == 'fd') { txSync(); const b = $('#bar'); if (b) b.innerHTML = barHtml() } });
+        document.addEventListener('input', e => { if (e.target.id == 'fa') e.target.style.width = (e.target.value.length || 1) + .6 + 'ch'; if (e.target.id == 'fa' || e.target.id == 'fd') { txSync(); const b = $('#bar'); if (b) b.innerHTML = barHtml() } });
         document.addEventListener('change', e => { if (e.target.id == 'pd' && e.target.value) { S.d = new Date(e.target.value + 'T12:00'); render(); H.close() } });
 
         Object.assign(H, {
@@ -1903,18 +1923,18 @@ ${k && k.s.length ? `<div class="chips">${k.s.map(s => `<button data-a="fsub" da
         function mood() {
             const m = pk(iso(new Date)), pool = S.m.pool && S.m.pool.ids && S.m.pool.ids.length ? S.m.pool : null, L = [];
             S.m.cats.filter(c => c.g != 'i' && !(pool && pool.ids.includes(c.id))).forEach(c => { const b = S.m.bud[c.id]; if (b && b.a) L.push({ id: c.id, n: c.n, p: b.a + carry(c.id, m), a: sp(c.id, m) }) });
-            if (pool && pool.a) L.push({ id: 'pool', n: 'Flexible pool', p: pool.a, a: sum(pool.ids, id => sp(id, m)) });
+            if (pool && pool.a) { const top = pool.ids.map(id => [id, sp(id, m)]).sort((x, y) => y[1] - x[1])[0] || ['pool', 0]; L.push({ id: top[0], n: cat(top[0]).n, pool: true, p: pool.a, a: sum(pool.ids, id => sp(id, m)) }) }
             const ov = L.filter(x => x.p > 0 && x.a > x.p + .005).sort((x, y) => (y.a - y.p) - (x.a - x.p)), nr = S.tx.filter(t => !t.rev).length;
-            if (ov.length) { const x = ov[0]; return ['mad', `<b>${esc(x.n)} is ${fm(x.a - x.p)} over!</b> ${MT[x.id] || 'Let’s slow down a bit.'}${ov.length > 1 ? ` (+${ov.length - 1} more over)` : ''}`] }
+            if (ov.length) { const x = ov[0]; return ['mad', `<b>${esc(x.n)} ${x.pool ? 'pushed your fun pool' : 'is'} ${fm(x.a - x.p)} over!</b> ${MT[x.id] || 'Let’s slow down a bit.'}${ov.length > 1 ? ` (+${ov.length - 1} more over)` : ''}`] }
             const cl = L.filter(x => x.p > 0 && x.a >= x.p * .85).sort((x, y) => y.a / y.p - x.a / x.p);
-            if (cl.length) { const x = cl[0]; return ['worry', `<b>${esc(x.n)}: only ${fm(Math.max(0, x.p - x.a))} left.</b> Careful this month!`] }
+            if (cl.length) { const x = cl[0]; return ['worry', `<b>${x.pool ? 'Fun pool' : esc(x.n)}: only ${fm(Math.max(0, x.p - x.a))} left.</b> Careful this month!`] }
             if (nr >= 10) return ['happy', `<b>${nr} new ones to sort.</b> Help me review?`];
             return ['happy', L.length ? `<b>${fm(sum(L, x => Math.max(0, x.p - x.a)))} left</b> in your budgets this month. Purr-fect!` : 'Hi! Log something and I’ll keep watch.']
         }
         const mochiHtml = () => { const [k, t] = mood(); return `<svg class="mochi${k == 'happy' ? ' bob' : ''}" aria-hidden="true"><use href="#mochi${k == 'happy' ? '' : '-' + k}"/></svg><div class="say ${k}" role="status">${t}</div>` };
         function qSheet() {
             const i = S.qt == 'i', cs = S.m.cats.filter(c => (c.g == 'i') == i), t0 = iso(new Date), td = -sum(S.tx.filter(t => t.date == t0 && t.amt < 0 && !t.ex), t => t.amt);
-            sheet(`<div class="qhd"><div><h2>Quick log</h2><small>Today so far · ${fm(td)} spent</small></div><svg class="qmons" aria-hidden="true"><use href="#monstera"/></svg></div><div class="seg"><button data-a="qty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="qty" data-v="i" class="${i ? 'on' : ''}">Income</button></div><div class="qgrid">${cs.map(c => `<button data-a="qc" data-id="${c.id}">${bub(c)}<span>${esc(c.n)}</span></button>`).join('')}<button data-a="qc" data-id=""><i class="bub more"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i><span>Other</span></button></div><small style="text-align:center">Tap a category to log it for today.</small>`)
+            sheet(`<div class="qhd"><div><h2>Quick log</h2><small>Today so far · ${fm(td)} spent</small></div><svg class="qmons" aria-hidden="true"><use href="#monstera"/></svg></div><div class="seg"><button data-a="qty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="qty" data-v="i" class="${i ? 'on' : ''}">Income</button></div><div class="qgrid">${cs.map(c => `<button data-a="qc" data-id="${c.id}">${bub(c)}<span>${esc(c.n)}${cs.some(o => o !== c && o.n == c.n) ? `<small>${c.g == 'a' ? 'fixed' : c.g == 'v' ? 'daily' : 'income'}</small>` : ''}</span></button>`).join('')}<button data-a="qc" data-id=""><i class="bub more"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i><span>Other</span></button></div><small style="text-align:center">Tap a category to log it for today.</small>`)
         }
         Object.assign(H, { quick: () => { S.qt = S.qt || 'e'; qSheet() }, qty: e => { S.qt = e.dataset.v; qSheet() }, qc: e => txSheet({ cat: e.dataset.id, type: S.qt }), trec: e => { txSync(); X.rec = e.dataset.v; txDraw() } });
         document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (el && H[el.dataset.a]) H[el.dataset.a](el) });
