@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#0b0c0f">
+    <meta name="theme-color" content="#13281d">
     <title>Flow – budget</title>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -637,7 +637,7 @@
 
         .btn {
             font-weight: 600;
-            box-shadow: 0 6px 18px #8a9a5b30
+            box-shadow: none
         }
 
         .btn.d {
@@ -1229,18 +1229,238 @@
             border-color: var(--ac);
             background: #8a9a5b22
         }
+
+        /* ---- Forest bubbly: deep pine ground, cream ink, pastel tiles, Fredoka + Nunito ---- */
+        :root { --bg: #13281d; --s1: #1f3d2d; --s2: #2a4c39; --line: #ffffff17; --tx: #f4ecdb; --mu: #bcd0c0; --ac: #f3dc8f; --acx: #3a2f0c; --g: #a8e0b4; --r: #ff9a85; --am: #f3c46b; --pine: #2f6b45; --deep: #1d3a2a; --cream: #f4ecdb }
+        body { background: var(--bg); padding-bottom: 120px }
+        body, input, select, button { font-family: Nunito, system-ui, sans-serif }
+        h1, h2, .hb, .tri b, .amt input, .big, .sum b, .fi b, .bt b, .gh.gm>b, .cal b, .qgrid span { font-family: Fredoka, Nunito, sans-serif; letter-spacing: 0 }
+        h1 { font-size: 32px; font-weight: 600 }
+        h2 { font-size: 20px; font-weight: 600 }
+        small { font-weight: 600 }
+        .g1>b { font-weight: 800 }
+        ::selection { background: var(--ac); color: var(--acx) }
+        :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px }
+        main { position: relative; z-index: 1 }
+        header.th { display: block; padding: calc(env(safe-area-inset-top, 0px) + 16px) 0 4px }
+        .th .hrow { display: flex; align-items: center; gap: 8px }
+        .th .ttl { flex: 1; min-width: 0 }
+        .th h1 { line-height: 1.05 }
+        .th .mv { justify-content: flex-start; gap: 0; margin: 0 0 2px -8px }
+        .th .mv b { font: 800 14px Nunito, sans-serif; color: var(--mu); cursor: pointer }
+        .th .mv button { color: var(--mu); font-size: 20px; padding: 0 8px; line-height: 1 }
+        .th .seg.sm { display: inline-flex; margin-top: 10px }
+        .mons { width: 76px; height: 90px; flex: none; margin: -8px -4px -12px 0 }
+        .bob { animation: bob 3s ease-in-out infinite }
+        @keyframes bob { 50% { transform: translateY(-4px) } }
+        .ic { background: #ffffff12; border: 1.5px solid #ffffff1c; color: var(--tx); border-radius: 14px; display: grid; place-items: center }
+        .ic.on { background: var(--ac); color: var(--acx); border-color: transparent }
+        .ic svg { width: 20px; height: 20px }
+        .card { background: #1f3d2de8; border: 1.5px solid #ffffff14; border-radius: 28px }
+        .seg { background: #ffffff10; border: 1.5px solid #ffffff1a }
+        .seg button { font-weight: 800; color: var(--mu) }
+        .seg .on { background: var(--tx); color: var(--deep); box-shadow: none; font-weight: 800 }
+        .seg button[data-a="tty"][data-v="e"].on, .seg button[data-a="qty"][data-v="e"].on { background: #ff9a85; color: #3a140c }
+        .seg button[data-a="tty"][data-v="i"].on, .seg button[data-a="qty"][data-v="i"].on { background: var(--pine); color: var(--cream) }
+        .pill { background: #ffffff0f; border: 1.5px solid #ffffff22; font-weight: 800; border-radius: 16px; padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 7px }
+        .pill.p, .pill.q { background: var(--ac); color: var(--acx); border-color: transparent; box-shadow: inset 0 -4px 0 #00000018 }
+        .pill.q { flex: 1; font: 600 16px Fredoka, sans-serif }
+        .pill svg { width: 18px; height: 18px; flex: none }
+        .cnt { background: var(--r); color: #3a140c; border-radius: 99px; padding: 1px 7px; font-size: 12px; font-weight: 800 }
+        .act { gap: 6px; margin: 14px 0 0; overflow: visible }
+        .btn { background: var(--pine); color: var(--cream); border-radius: 20px; font: 600 18px Fredoka, sans-serif; box-shadow: inset 0 -5px 0 #00000026; padding: 14px }
+        .btn.d { background: #ffffff12; color: var(--r); box-shadow: none }
+        .tab { background: var(--s1); border: 2px solid var(--line); font-weight: 800 }
+        .tab.on, .cc .on, .mg .on { background: var(--pine); color: var(--cream); border-color: var(--pine) }
+        .bub { width: 46px; height: 46px; border-radius: 16px; border: 1.5px solid #2b2a2238; box-shadow: inset 0 -4px 0 #00000014; font-size: 22px; color: #2b2a22 }
+        .bub svg { width: 32px; height: 32px }
+        .bub.more { background: transparent; border: 2px dashed currentColor; color: var(--mu); box-shadow: none }
+        .row { border-bottom-color: var(--line) }
+        .row.tint { border-radius: 20px; padding: 8px 12px 8px 8px; border-width: 1.5px }
+        input, select { background: var(--s2); border: 2px solid var(--line); border-radius: 16px; color: var(--tx); font-weight: 700 }
+        input:focus, select:focus { border-color: var(--ac) }
+        .bar { background: #ffffff14; height: 10px }
+        .tri div+div { border-left-color: var(--line) }
+        .gh.gm, .btx { background: var(--s1) }
+        .sum { display: flex; gap: 18px; margin: 8px 2px 0; flex-wrap: wrap }
+        .sum small { font-size: 12.5px }
+        .sum b { display: block; font-size: 23px; font-weight: 600; line-height: 1.15 }
+        .sub2 { margin: 4px 2px 0 }
+        .cal button { background: transparent; border-radius: 12px; font-size: 11px; color: var(--tx); aspect-ratio: auto; min-height: 40px }
+        .cal b { font-size: 14px; font-weight: 600 }
+        .cal em { font-weight: 800 }
+        .cal u { font-weight: 800 }
+        .cal .td { background: var(--tx); color: var(--deep); border-color: transparent }
+        .cal .td em.r { color: #a8392a } .cal .td em.g { color: #2f6b45 }
+        .calw { position: relative; margin-top: 60px; overflow: visible }
+        .mochi { position: absolute; right: 18px; top: -53px; width: 100px; height: 56px }
+        .say { background: var(--cream); color: #2b2a22; border-radius: 16px 16px 6px 16px; padding: 9px 13px; font-weight: 800; font-size: 13.5px; line-height: 1.3; margin: 0 108px 12px 0 }
+        .say b { color: #2f6b45 } .say.mad b { color: #a8392a } .say.worry b { color: #7a5200 }
+        nav { background: var(--cream); border: 0; border-radius: 26px; box-shadow: 0 12px 28px -10px #000; padding: 6px; backdrop-filter: none }
+        nav button { color: #4f5c52; font-weight: 800; font-size: 11.5px; gap: 2px; border-radius: 20px }
+        nav button svg { width: 26px; height: 26px }
+        nav .on { background: #2f6b451f; color: var(--deep) }
+        .leaf { position: fixed; z-index: 0; pointer-events: none; width: 96px; height: 138px; animation: sway 7s ease-in-out infinite alternate }
+        .leaf.l { left: -34px; top: 44vh; transform-origin: 0 100% }
+        .leaf.r { right: -30px; bottom: 112px; transform-origin: 100% 100% }
+        @keyframes sway { from { rotate: -4deg } to { rotate: 3deg } }
+        .mochi-l { display: block; width: 120px; height: 68px; margin: 0 auto 8px }
+        /* sheets are cream paper */
+        .pn { --tx: #2b2a22; --mu: #565e52; --s1: #fffaf0; --s2: #fffaf0; --line: #e3d8c0; --g: #2f7a4a; --r: #b8402e; --am: #7a5200; --ac: #2f6b45; --acx: #f4ecdb; background: var(--cream); color: var(--tx); border-top: 0 }
+        .pn::before { background: #cfc4ad }
+        .pn .ic { background: #fffaf0; border: 2px solid var(--line); color: #4c5246 }
+        .pn .seg { background: #e7ddc7; border: 0 }
+        .pn .seg .on { background: var(--pine); color: var(--cream) }
+        .pn .seg button { color: #4c5246 }
+        .pn .sec { background: transparent; padding: 0 }
+        .pn .btn.d { background: #efe6d2 }
+        .pn .bar, .pn .bgt { background: #ebe1cb }
+        .pn .rv { background: #fffaf0; border-color: var(--line) }
+        .pn .chips button { background: #fffaf0; border: 2px solid var(--line) }
+        .pn .chips .tab.on { background: var(--pine); color: var(--cream); border-color: var(--pine) }
+        .amt input, .amt.exp input, .amt.inc input { color: var(--deep); font-weight: 600 }
+        .pn .amt span { color: #565e52 }
+        .sw { gap: 12px }
+        .pn .sw { background: #fffaf0; border: 2px solid var(--line); border-radius: 16px; padding: 10px 13px; font-weight: 800 }
+        .sw input { appearance: none; -webkit-appearance: none; width: 46px; height: 28px; border-radius: 99px; background: #d9cfb9; position: relative; flex: none; cursor: pointer; border: 0; transition: background .2s }
+        .sw input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0003; transition: transform .2s }
+        .sw input:checked { background: var(--pine) }
+        .sw input:checked::after { transform: translateX(18px) }
+        .lb { font-weight: 800; font-size: 12.5px; color: var(--mu); margin: 6px 2px -4px }
+        .fhd { display: flex; align-items: center; gap: 10px }
+        .fhd select { flex: 1; font: 600 18px Fredoka, sans-serif }
+        .qhd { display: flex; justify-content: space-between; align-items: center }
+        .qmons { width: 64px; height: 76px; flex: none; margin: -14px 0 -6px }
+        .qgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; margin: 4px 0 }
+        .qgrid button { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #2b2a22; line-height: 1.15; text-align: center }
+        .qgrid .bub { width: 64px; height: 64px; border-radius: 22px; border-width: 2px }
+        .qgrid .bub svg { width: 42px; height: 42px }
+        .qgrid .bub.more { color: #565e52 }
+        .pn { grid-template-columns: minmax(0, 1fr) }
+        .qgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+        .qgrid span { font-size: 11.5px; hyphens: auto; overflow-wrap: normal }
+        input[type=number] { -moz-appearance: textfield; appearance: textfield }
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0 }
+        .amt span { font: 600 22px Fredoka, sans-serif }
+        .chips .tab, .pn .chips .tab { font: 800 14px Nunito, sans-serif; padding: 8px 14px }
+        .card { background: #1f3d2df2 }
+        .leaf { opacity: .75 }
+        .card:has(.mochi-l) { margin-top: 14vh }
     </style>
 </head>
 
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6b45"/><stop offset=".6" stop-color="#5f9a66"/><stop offset="1" stop-color="#b3d6a6"/></linearGradient>
+<linearGradient id="lf2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#245a39"/><stop offset="1" stop-color="#8fbf8a"/></linearGradient>
+<linearGradient id="mo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fae6e"/><stop offset="1" stop-color="#2f7a4a"/></linearGradient>
+</defs>
+
+<symbol id="i-groc" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M17 19c-3-6 1-10 5-10 0 4-1 8-5 10z" fill="#7cc48a"/><rect x="25" y="5" width="6" height="16" rx="3" transform="rotate(18 28 13)" fill="#f3c46b"/><path d="M14 18c0-5 4-9 10-9s10 4 10 9" fill="none"/><path d="M7 18h34l-4 19a3 3 0 0 1-3 2.5H14a3 3 0 0 1-3-2.5z" fill="#f3a35b"/><path d="M17 24v9M24 24v9M31 24v9" fill="none"/></g></symbol>
+<symbol id="i-food" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 5l9 14M33 5l-7 14" fill="none"/><ellipse cx="24" cy="21" rx="15" ry="4.5" fill="#f6dd8a"/><circle cx="31" cy="19.5" r="3" fill="#fff"/><path d="M7 22h34c0 10-7 17-17 17S7 32 7 22z" fill="#f2836b"/><path d="M17 40h14" fill="none"/><path d="M14 28q3 2 6 0" fill="none" stroke="#fff3" /></g></symbol>
+<symbol id="i-house" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M11 21v18h26V21L24 11z" fill="#f6c9a6"/><path d="M5 23 24 7l19 16-3 3L24 13 8 26z" fill="#e2745b"/><rect x="20" y="27" width="8" height="12" rx="2" fill="#8fc4e8"/><circle cx="34" cy="10" r="0" /></g></symbol>
+<symbol id="i-health" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 26C14 26 9 18 11 9c9 0 14 7 13 17z" fill="#7cc48a"/><path d="M24 26c10 0 15-8 13-17-9 0-14 7-13 17z" fill="#a8dcae"/><path d="M15 27h18l-3 12H18z" fill="#e59a6a"/><rect x="12" y="24" width="24" height="5" rx="2" fill="#f0b48a"/></g></symbol>
+<symbol id="i-tram" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M17 6h14M24 6v4" fill="none"/><rect x="10" y="10" width="28" height="26" rx="7" fill="#7db8e6"/><rect x="14" y="14" width="20" height="10" rx="3" fill="#e6f3fb"/><circle cx="17" cy="30" r="1.6" fill="#2b2a22"/><circle cx="31" cy="30" r="1.6" fill="#2b2a22"/><path d="M16 36l-3 5M32 36l3 5" fill="none"/></g></symbol>
+<symbol id="i-art" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8C14 8 7 15 7 24s7 16 15 16c3 0 3-3 2-5s0-5 3-5h5c5 0 9-3 9-8C41 14 33 8 24 8z" fill="#f3dc8f"/><circle cx="16" cy="22" r="3" fill="#e2745b"/><circle cx="22" cy="15" r="3" fill="#7cc48a"/><circle cx="31" cy="16" r="3" fill="#7db8e6"/><circle cx="34" cy="24" r="3" fill="#c9a7ff"/></g></symbol>
+<symbol id="i-ticket" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M7 14h34v7a3 3 0 0 0 0 6v7H7v-7a3 3 0 0 0 0-6z" fill="#f2a9b6"/><path d="M31 15v18" stroke-dasharray="2 4" fill="none"/><path d="M19 18l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff"/></g></symbol>
+<symbol id="i-candle" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5c5 4 5 9 0 11-5-2-5-7 0-11z" fill="#ffb347"/><rect x="17" y="18" width="14" height="19" rx="4" fill="#fbeedd"/><path d="M11 40h26" fill="none"/><path d="M35 12l2-2M13 12l-2-2" fill="none"/></g></symbol>
+<symbol id="i-bag" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M18 20v-5a6 6 0 0 1 12 0v5" fill="none"/><path d="M9 16h30l-2 23H11z" fill="#8fd4b4"/><path d="M19 27q5 4 10 0" fill="none"/></g></symbol>
+<symbol id="i-books" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="29" width="32" height="9" rx="2.5" fill="#c9a7ff"/><rect x="12" y="20" width="27" height="9" rx="2.5" fill="#f2a9b6"/><rect x="9" y="11" width="25" height="9" rx="2.5" fill="#7db8e6"/></g></symbol>
+<symbol id="i-tv" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="11" width="36" height="23" rx="6" fill="#c9b4f2"/><path d="M21 17v11l9-5.5z" fill="#fff"/><path d="M18 40h12M24 34v6" fill="none"/></g></symbol>
+<symbol id="i-heart" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 39S8 29 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z" fill="#f4a3b4"/><path d="M15 17a3 3 0 0 1 3-3" fill="none" stroke="#fff"/></g></symbol>
+<symbol id="i-job" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M18 16v-4h12v4" fill="none"/><rect x="7" y="16" width="34" height="22" rx="6" fill="#dcae74"/><path d="M7 26h34" fill="none"/><rect x="21" y="23" width="6" height="6" rx="1.5" fill="#f3dc8f"/></g></symbol>
+
+
+
+
+<symbol id="n-act" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="18" height="17" rx="5"/><path d="M5 12h18M10 4v4M18 4v4"/></g></symbol>
+<symbol id="n-flow" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9c6 0 7 10 13 10h7M4 19c6 0 7-10 13-10h7"/></g></symbol>
+<symbol id="n-bud" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><circle cx="14" cy="14" r="4.5"/></g></symbol>
+<symbol id="n-sav" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14a8 7 0 0 1 15-3l3-1-1 4a7 7 0 0 1-3 6v3h-3v-2h-5v2H9v-3a7 7 0 0 1-3-6z"/><circle cx="18" cy="13" r=".6"/></g></symbol>
+
+
+<symbol id="branch" viewBox="0 0 160 230"><g>
+ <path d="M10 225C40 170 60 120 120 20" fill="none" stroke="#3d6b47" stroke-width="3" stroke-linecap="round"/>
+ <g fill="url(#lf)" opacity=".95">
+  <path d="M28 190c-24-2-34-18-30-34 18 2 30 16 30 34z"/><path d="M34 180c10-22 28-26 42-18-8 16-24 22-42 18z" fill="url(#lf2)"/>
+  <path d="M50 145c-24-4-32-22-26-36 18 4 28 18 26 36z"/><path d="M58 132c12-20 30-22 42-12-10 14-26 18-42 12z" fill="url(#lf2)"/>
+  <path d="M76 100c-20-8-24-26-16-38 16 6 22 22 16 38z"/><path d="M84 88c14-18 32-18 42-6-12 12-28 14-42 6z" fill="url(#lf2)"/>
+  <path d="M102 56c-16-10-18-26-8-36 14 8 16 22 8 36z"/><path d="M118 24c8-12 22-14 30-6-10 8-20 10-30 6z" fill="url(#lf2)"/>
+ </g>
+ <g stroke="#ffffff40" stroke-width="1" fill="none"><path d="M28 190 4 158M34 180l40-17M50 145 26 111M58 132l40-11M76 100 62 64M84 88l40-6"/></g>
+ <g transform="translate(40 120)"><g fill="#f2c4a0" stroke="#c98f6a" stroke-width=".8"><ellipse cx="0" cy="-9" rx="4.5" ry="8"/><ellipse cx="0" cy="9" rx="4.5" ry="8"/><ellipse cx="-9" cy="0" rx="8" ry="4.5"/><ellipse cx="9" cy="0" rx="8" ry="4.5"/><ellipse cx="6.5" cy="6.5" rx="4" ry="7" transform="rotate(-45 6.5 6.5)"/><ellipse cx="-6.5" cy="-6.5" rx="4" ry="7" transform="rotate(-45 -6.5 -6.5)"/><ellipse cx="6.5" cy="-6.5" rx="4" ry="7" transform="rotate(45 6.5 -6.5)"/><ellipse cx="-6.5" cy="6.5" rx="4" ry="7" transform="rotate(45 -6.5 6.5)"/></g><circle r="4" fill="#9a6b4a"/></g>
+</g></symbol>
+
+<mask id="mslit" maskUnits="userSpaceOnUse" x="-5" y="-5" width="70" height="70"><rect x="-5" y="-5" width="70" height="70" fill="#fff"/><g stroke="#000" stroke-width="3.2" stroke-linecap="round"><path d="M3 24 20 29M1 36l19 2M8 47l15-3M57 24l-17 5M59 36l-19 2M52 47l-15-3"/></g><g fill="#000"><ellipse cx="24" cy="20" rx="2" ry="3"/><ellipse cx="36" cy="20" rx="2" ry="3"/><ellipse cx="25" cy="34" rx="1.8" ry="2.6"/><ellipse cx="35" cy="34" rx="1.8" ry="2.6"/></g></mask>
+<symbol id="mleaf" viewBox="-2 0 64 60"><g mask="url(#mslit)"><path d="M30 4C54 16 60 34 54 46 48 58 34 58 30 48 26 58 12 58 6 46 0 34 6 16 30 4z" fill="url(#mo)" stroke="#1d3a2a" stroke-width="2.4" stroke-linejoin="round"/></g><path d="M30 10V47" stroke="#cfe8c8" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
+<symbol id="monstera" viewBox="0 0 120 140"><g stroke="#1d3a2a" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M60 90Q50 75 35 61M60 90Q70 75 85 61M60 90V45"/></g>
+ <use href="#mleaf" x="-2" y="18" width="56" height="56" transform="rotate(-30 26 46)"/>
+ <use href="#mleaf" x="66" y="18" width="56" height="56" transform="rotate(30 94 46)"/>
+ <use href="#mleaf" x="32" y="0" width="56" height="56"/>
+ <g stroke="#1d3a2a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M30 92h60l-7 40a6 6 0 0 1-6 5H43a6 6 0 0 1-6-5z" fill="#e8a17a"/><rect x="26" y="86" width="68" height="12" rx="6" fill="#f0b892"/>
+ <ellipse cx="49" cy="112" rx="3" ry="4" fill="#1d3a2a" stroke="none"/><ellipse cx="71" cy="112" rx="3" ry="4" fill="#1d3a2a" stroke="none"/>
+ <ellipse cx="42" cy="121" rx="5" ry="3" fill="#f49a9a" stroke="none" opacity=".8"/><ellipse cx="78" cy="121" rx="5" ry="3" fill="#f49a9a" stroke="none" opacity=".8"/>
+ <path d="M55 120q5 5 10 0" fill="none"/></g></symbol>
+
+
+
+
+
+
+
+<clipPath id="headclip"><path d="M18 88V50C18 36 22 27 30 21L27 6C26 1 31-1 35 2L55 16C70 11 90 11 105 16L125 2C129-1 134 1 133 6L130 21C138 27 142 36 142 50V88Z"/></clipPath>
+<symbol id="mochi" viewBox="0 0 160 90"><g stroke="#211c18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 60h16M3 70l17-4M156 60h-16M157 70l-17-4" fill="none" stroke-width="3.5"/>
+ <path d="M18 88V50C18 36 22 27 30 21L27 6C26 1 31-1 35 2L55 16C70 11 90 11 105 16L125 2C129-1 134 1 133 6L130 21C138 27 142 36 142 50V88" fill="#fffaf2" stroke="none"/>
+ <g clip-path="url(#headclip)" stroke="none"><path d="M0 0H72C68 20 56 30 40 36 28 41 14 44 0 46Z" fill="#f2a05a"/><path d="M106 0H160V50C148 44 132 36 122 24 114 15 108 8 106 0Z" fill="#2b2622"/><path d="M58 78c10-6 20-6 26 2" fill="none"/></g>
+ <path d="M33 10l2 12 12-6z" fill="#f7c7b8" stroke="none"/><path d="M127 10l-2 12-12-6z" fill="#c98b8b" stroke="none"/>
+ <path d="M18 88V50C18 36 22 27 30 21L27 6C26 1 31-1 35 2L55 16C70 11 90 11 105 16L125 2C129-1 134 1 133 6L130 21C138 27 142 36 142 50V88" fill="none"/>
+ <circle cx="56" cy="56" r="8.5" fill="#211c18" stroke="none"/><circle cx="104" cy="56" r="8.5" fill="#211c18" stroke="none"/>
+ <circle cx="59" cy="53" r="2.6" fill="#fff" stroke="none"/><circle cx="107" cy="53" r="2.6" fill="#fff" stroke="none"/>
+ <ellipse cx="42" cy="70" rx="8" ry="4.5" fill="#f6a5a5" stroke="none" opacity=".75"/><ellipse cx="118" cy="70" rx="8" ry="4.5" fill="#f6a5a5" stroke="none" opacity=".75"/>
+ <path d="M70 66q5 7 10 0q5 7 10 0" fill="none" stroke-width="4"/>
+</g></symbol>
+<symbol id="mochi-mad" viewBox="0 0 160 90"><g stroke="#211c18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 62h16M3 72l17-4M156 62h-16M157 72l-17-4" fill="none" stroke-width="3.5"/>
+ <path d="M18 88V52C18 40 22 32 28 27L13 18C9 15 11 10 16 10L50 18C68 14 92 14 110 18L144 10C149 10 151 15 147 18L132 27C138 32 142 40 142 52V88" fill="#fffaf2" stroke="none"/>
+ <clipPath id="madclip"><path d="M18 88V52C18 40 22 32 28 27L13 18C9 15 11 10 16 10L50 18C68 14 92 14 110 18L144 10C149 10 151 15 147 18L132 27C138 32 142 40 142 52V88Z"/></clipPath>
+ <g clip-path="url(#madclip)" stroke="none"><path d="M0 0H70C66 22 54 32 38 38 26 42 12 44 0 46Z" fill="#f2a05a"/><path d="M108 0H160V52C148 46 132 38 122 28 114 18 110 10 108 0Z" fill="#2b2622"/></g>
+ <path d="M18 88V52C18 40 22 32 28 27L13 18C9 15 11 10 16 10L50 18C68 14 92 14 110 18L144 10C149 10 151 15 147 18L132 27C138 32 142 40 142 52V88" fill="none"/>
+ <path d="M44 44l20 8M116 44l-20 8" fill="none" stroke-width="5.5"/>
+ <path d="M48 60q8-5 16 0M96 60q8-5 16 0" fill="none" stroke-width="5"/>
+ <circle cx="56" cy="60" r="5" fill="#211c18" stroke="none"/><circle cx="104" cy="60" r="5" fill="#211c18" stroke="none"/>
+ <path d="M68 76q12-9 24 0" fill="none" stroke-width="4"/>
+ <g stroke="#e0503b" stroke-width="3.5"><path d="M76 26q4 4 0 8M84 26q-4 4 0 8M72 30h4M84 30h4" fill="none"/></g>
+</g></symbol>
+<symbol id="n-bill" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14a9 9 0 0 1 15.5-6.2L23 10M23 14a9 9 0 0 1-15.5 6.2L5 18M23 4v6h-6M5 24v-6h6"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z" fill="#3a2f0c"/></symbol>
+
+
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="#f4ecdb" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+<symbol id="mochi-worry" viewBox="0 0 160 90"><g stroke="#211c18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 60h16M3 70l17-4M156 60h-16M157 70l-17-4" fill="none" stroke-width="3.5"/>
+ <path d="M18 88V50C18 36 22 27 30 21L27 6C26 1 31-1 35 2L55 16C70 11 90 11 105 16L125 2C129-1 134 1 133 6L130 21C138 27 142 36 142 50V88" fill="#fffaf2" stroke="none"/>
+ <g clip-path="url(#headclip)" stroke="none"><path d="M0 0H72C68 20 56 30 40 36 28 41 14 44 0 46Z" fill="#f2a05a"/><path d="M106 0H160V50C148 44 132 36 122 24 114 15 108 8 106 0Z" fill="#2b2622"/><path d="M58 78c10-6 20-6 26 2" fill="none"/></g>
+ <path d="M33 10l2 12 12-6z" fill="#f7c7b8" stroke="none"/><path d="M127 10l-2 12-12-6z" fill="#c98b8b" stroke="none"/>
+ <path d="M18 88V50C18 36 22 27 30 21L27 6C26 1 31-1 35 2L55 16C70 11 90 11 105 16L125 2C129-1 134 1 133 6L130 21C138 27 142 36 142 50V88" fill="none"/>
+ <circle cx="56" cy="56" r="8.5" fill="#211c18" stroke="none"/><circle cx="104" cy="56" r="8.5" fill="#211c18" stroke="none"/>
+ <circle cx="59" cy="53" r="2.6" fill="#fff" stroke="none"/><circle cx="107" cy="53" r="2.6" fill="#fff" stroke="none"/>
+ <ellipse cx="42" cy="70" rx="8" ry="4.5" fill="#f6a5a5" stroke="none" opacity=".75"/><ellipse cx="118" cy="70" rx="8" ry="4.5" fill="#f6a5a5" stroke="none" opacity=".75"/>
+ <path d="M72 71q8-5 16 0" fill="none" stroke-width="4"/><path d="M46 42l14 4M114 42l-14 4" fill="none" stroke-width="4"/><path d="M134 30c5 7 6 12 1 15-5-2-5-8-1-15z" fill="#9fd4f0" stroke-width="3"/>
+</g></symbol><symbol id="n-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
+</svg>
     <main id="app"></main>
     <nav id="nv" hidden>
-        <button data-a="tab" data-v="tx"><span>🗓️</span>Activity</button><button data-a="tab"
-            data-v="rep"><span>🌊</span>Flow</button>
-        <button data-a="tab" data-v="sub"><span>🔁</span>Bills</button><button data-a="tab"
-            data-v="bud"><span>🎯</span>Budget</button>
-        <button data-a="tab" data-v="sav"><span>🐷</span>Savings</button>
+        <button data-a="tab" data-v="tx"><svg aria-hidden="true"><use href="#n-act"/></svg>Activity</button>
+        <button data-a="tab" data-v="rep"><svg aria-hidden="true"><use href="#n-flow"/></svg>Flow</button>
+        <button data-a="tab" data-v="sub"><svg aria-hidden="true"><use href="#n-bill"/></svg>Bills</button>
+        <button data-a="tab" data-v="bud"><svg aria-hidden="true"><use href="#n-bud"/></svg>Budget</button>
+        <button data-a="tab" data-v="sav"><svg aria-hidden="true"><use href="#n-sav"/></svg>Savings</button>
     </nav>
+    <svg class="leaf l" viewBox="0 0 160 230" aria-hidden="true"><use href="#branch" width="160" height="230"/></svg>
+    <svg class="leaf r" viewBox="0 0 160 230" aria-hidden="true"><use href="#branch" width="160" height="230" transform="scale(-1 1) translate(-160 0)"/></svg>
     <div id="md" hidden>
         <div class="bk" data-a="close"></div>
         <div class="pn" id="pn"></div>
@@ -1270,10 +1490,10 @@
             goals: [['Emergency Fund', '🛟', 5000], ['Pillar 3a', '🏔️', 7000], ['Vacation & Goals', '🌴', 3000]].map(([n, i, t], k) => ({ id: 'g' + k, n, i, t, img: '', c: [] }))
         });
         const cat = id => S.m.cats.find(c => c.id === id) || { id: '', n: 'Uncategorized', i: '❔', c: '#8e939d', g: '?', s: [] };
-        const plain = h => `<section class="plain">${h}</section>`; const tn = c => `style="background:${c.c}1f;border-color:${c.c}38"`; const bub = c => `<i class="bub" style="background:${c.c}40;color:${c.c}">${c.i}</i>`, card = h => `<section class="card">${h}</section>`;
+        const plain = h => `<section class="plain">${h}</section>`; const tn = c => `style="background:${c.c}1f;border-color:${c.c}38"`; const bub = c => { const k = icn(c); return `<i class="bub" style="background:color-mix(in srgb,${c.c} 42%,#f4ecdb)">${k ? `<svg aria-hidden="true"><use href="#i-${k}"/></svg>` : c.i}</i>` }, card = h => `<section class="card">${h}</section>`;
         const sum = (a, f) => a.reduce((s, x) => s + f(x), 0), sp = (id, ym) => -sum(S.tx.filter(t => t.cat == id && !t.ex && pk(t.date) == ym), t => t.amt);
         const bc = (a, p) => a > p ? 'var(--r)' : p > 0 && a >= p * .85 ? 'var(--am)' : 'var(--g)'; const nx = ym => { let [y, m] = ym.split('-').map(Number); return m == 12 ? (y + 1) + '-01' : y + '-' + pad(m + 1) };
-        const addm = (ds, n) => { const d = new Date(ds + 'T12:00'); d.setMonth(d.getMonth() + n); return iso(d) };
+        const addm = (ds, n) => { const d = new Date(ds + 'T12:00'); d.setMonth(d.getMonth() + n); return iso(d) }, addd = (ds, n) => { const d = new Date(ds + 'T12:00'); d.setDate(d.getDate() + n); return iso(d) };
 
         const SD = () => (S.m && +S.m.sd) || 1;
         const dm = () => SD() > 1 ? 1 : 0, lbl = ([y, m]) => { m += dm(); if (m > 11) { m -= 12; y++ } return [y, m] }, unl = (y, i) => { let m = i - dm(); if (m < 0) { m += 12; y-- } return [y, m] };
@@ -1290,7 +1510,7 @@
         const nav = () => '';
         const lum = h => { const n = parseInt(h.slice(1), 16), f = v => (v /= 255) <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255) };
         const DT = { tx: '#8a9a5b', rep: '#e8c547', sub: '#3b6fd1', bud: '#f08a3c', sav: '#e879a6' }, tcol = t => (S.m && S.m.tabc && S.m.tabc[t]) || DT[t] || '#2b2f36';
-        const hd = t => { const rt = S.tab == 'tx' || S.tab == 'rep' || S.tab == 'bud', m = rt ? S.rng : 'm', c = tcol(S.tab); return `<header class="band${lum(c) > .18 ? ' dk' : ''}" style="--hc:${c}"><div class="hrow"><h1>${t}</h1><div class="hr">${S.tab == 'tx' ? `<button class="ic${S.f || S.fs || S.q ? ' on' : ''}" data-a="flt" aria-label="Filter and search">${FI}</button>` : ''}<button class="ic" data-a="tab" data-v="${S.tab == 'set' ? 'tx' : 'set'}">${S.tab == 'set' ? '✕' : '⚙'}</button></div></div>${rt || S.tab == 'bud' ? `<div class="nav"><div class="mv"><button data-a="sh" data-k="-1" data-m="${m}">‹</button><b data-a="pick" style="cursor:pointer">${lab(m)} ▾</b><button data-a="sh" data-k="1" data-m="${m}">›</button></div>${rt ? `<div class="seg sm">${['w', 'm', 'y'].map(x => `<button data-a="rng" data-v="${x}" class="${S.rng == x ? 'on' : ''}">${{ w: 'Week', m: 'Month', y: 'Year' }[x]}</button>`).join('')}</div>` : ''}</div>` : ''}</header>` };
+        const hd = t => { const rt = S.tab == 'tx' || S.tab == 'rep' || S.tab == 'bud', m = rt ? S.rng : 'm'; return `<header class="th"><div class="hrow"><div class="ttl">${rt ? `<div class="mv"><button data-a="sh" data-k="-1" data-m="${m}" aria-label="Previous">‹</button><b data-a="pick">${lab(m)} ▾</b><button data-a="sh" data-k="1" data-m="${m}" aria-label="Next">›</button></div>` : ''}<h1>${t}</h1></div><div class="hr">${S.tab == 'tx' ? `<button class="ic${S.f || S.fs || S.q ? ' on' : ''}" data-a="flt" aria-label="Filter and search">${FI}</button>` : ''}<button class="ic" data-a="tab" data-v="${S.tab == 'set' ? 'tx' : 'set'}" aria-label="${S.tab == 'set' ? 'Close settings' : 'Settings'}">${S.tab == 'set' ? '✕' : '<svg aria-hidden="true"><use href="#n-gear"/></svg>'}</button></div>${S.tab != 'tx' ? '<svg class="mons bob" aria-hidden="true"><use href="#monstera"/></svg>' : ''}</div>${rt ? `<div class="seg sm">${['w', 'm', 'y'].map(x => `<button data-a="rng" data-v="${x}" class="${S.rng == x ? 'on' : ''}">${{ w: 'Week', m: 'Month', y: 'Year' }[x]}</button>`).join('')}</div>` : ''}</header>` };
         const ym = () => { const [y, m] = pm0(S.d); return y + '-' + pad(m + 1) };
 
         // ---- firebase
@@ -1299,7 +1519,7 @@
         const saveM = () => mref.set(S.m);
         auth.onAuthStateChanged(u => {
             unsub.forEach(f => f()); unsub = []; S.m = null; $('#nv').hidden = !u;
-            if (!u) { $('#app').innerHTML = card('<div style="text-align:center;padding:30px 0"><h1>Flow</h1><small style="margin:6px 0 20px">Your private budget</small><div style="display:grid;gap:10px;text-align:left"><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><small id="le" class="r"></small><button class="btn" data-a="login">Sign in</button></div></div>'); return }
+            if (!u) { $('#app').innerHTML = card('<div style="text-align:center;padding:30px 0"><svg class="mochi-l" aria-hidden="true"><use href="#mochi"/></svg><h1>Flow</h1><small style="margin:6px 0 20px">Your private budget</small><div style="display:grid;gap:10px;text-align:left"><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><small id="le" class="r"></small><button class="btn" data-a="login">Sign in</button></div></div>'); return }
             const b = 'users/' + u.uid; txc = db.collection(b + '/tx'); mref = db.doc(b + '/meta/main');
             unsub.push(txc.onSnapshot(s => { S.tx = s.docs.map(d => ({ ...d.data(), id: d.id })); render() }),
                 mref.onSnapshot(s => { if (s.exists) { S.m = s.data(); if (!(S.m.v >= 12)) { migrate(S.m); saveM() } } else if (!s.metadata.fromCache) { S.m = seed(); saveM() } render() }))
@@ -1348,8 +1568,9 @@
                 if (t.date != last) { last = t.date; list += `<small style="margin-top:8px">${new Date(t.date + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</small>` }
                 const k = cat(t.cat); list += `<div class="row tint${t.ex ? ' ex' : ''}" ${tn(k)} data-a="edit" data-id="${t.id}">${bub(k)}<div class="g1"><b>${esc(k.n)}</b><small>${[t.desc, t.sub, ...(t.tags || []).map(x => '#' + x), t.rec && t.rec != 'none' ? '↻' : '', t.ex ? (t.from ? 'paid from savings' : 'excluded') : '', t.rev ? '' : 'to review'].filter(Boolean).map(esc).join(' · ')}</small></div><span class="${t.amt > 0 ? 'g' : ''}">${fm(t.amt)}</span></div>`
             });
-            return hd('Activity') + nav(true) + `<section class="card hero"><small>${(fn ? esc(fn) + ' · ' : 'Balance · ') + lab(S.rng) + (SD() > 1 && S.rng == 'm' ? ' (' + rl() + ')' : '')}</small><div class="hb ${pI - pE < 0 ? 'r' : ''}">${fm(pI - pE)}</div><div class="hs"><span class="g">↑ ${fm(pI)} (Income)</span><span class="r">↓ ${fm(pE)} (Expenses)</span></div>${S.q ? `<div class="hs al"><span>All dates: <b class="${inc - ex < 0 ? 'r' : 'g'}">${fm(inc - ex)}</b></span><span>↑ ${fm(inc)}</span><span>↓ ${fm(ex)}</span></div>` : ''}</section>` + `<div class="act"><button class="pill p" data-a="add">＋ Add</button><button class="pill" data-a="rev">Review${nr ? ' (' + nr + ')' : ''}</button><button class="pill" data-a="imp">Import CSV</button></div>`
-                + card(c)
+            return hd('Activity') + `<div class="sum"><div><small>Spent</small><b class="r">${sh2(pE)}</b></div><div><small>Income</small><b class="g">${sh2(pI)}</b></div><div><small>Balance</small><b class="${pI - pE < 0 ? 'r' : ''}">${sh2(pI - pE)}</b></div></div>${fn || (SD() > 1 && S.rng == 'm') ? `<small class="sub2">${[fn ? esc(fn) : '', SD() > 1 && S.rng == 'm' ? rl() : ''].filter(Boolean).join(' · ')}</small>` : ''}${S.q ? `<div class="hs al"><span>All dates: <b class="${inc - ex < 0 ? 'r' : 'g'}">${fm(inc - ex)}</b></span><span>↑ ${fm(inc)}</span><span>↓ ${fm(ex)}</span></div>` : ''}`
+                + `<div class="act"><button class="pill q" data-a="quick"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Quick log</button><button class="pill" data-a="rev">Review${nr ? ` <b class="cnt">${nr}</b>` : ''}</button><button class="pill" data-a="imp">Import</button></div>`
+                + `<section class="card calw">${mochiHtml()}${c}</section>`
                 + plain(list || '<small>No transactions in this period.</small>')
         }
 
@@ -1385,30 +1606,30 @@
             const gap = (a, b, yr) => { const f = d => yr ? Math.round((new Date(d + 'T12:00') - new Date(d.slice(0, 4) + '-01-01T12:00')) / 864e5) : +d.slice(8), n = yr ? 365 : 31, x = Math.abs(f(a) - f(b)); return Math.min(x, n - x) };
             const gs = Object.values(m); gs.forEach(g => g.l.sort((a, b) => b.date.localeCompare(a.date))); gs.sort((a, b) => b.l[0].date.localeCompare(a.l[0].date));
             const out = [];
-            gs.forEach(g => { const t = g.l[0], hit = out.find(o => { const u = o.l[0]; return u.cat === t.cat && u.rec === t.rec && Math.abs(u.amt - t.amt) < .01 && gap(u.date, t.date, t.rec == 'annual') <= 4 }); if (hit) { hit.l.push(...g.l); hit.ks.push(...g.ks) } else out.push(g) });
+            gs.forEach(g => { const t = g.l[0], hit = out.find(o => { const u = o.l[0]; return u.cat === t.cat && u.rec === t.rec && Math.abs(u.amt - t.amt) < .01 && (t.rec == 'weekly' ? new Date(u.date + 'T12:00').getDay() == new Date(t.date + 'T12:00').getDay() : gap(u.date, t.date, t.rec == 'annual') <= 4) }); if (hit) { hit.l.push(...g.l); hit.ks.push(...g.ks) } else out.push(g) });
             const today = iso(new Date); return out.map(s => {
                 s.l.sort((a, b) => b.date.localeCompare(a.date)); const t = s.l[0]; s.t = t; s.yr = t.rec == 'annual'; s.cu = s.ks.some(k => S.m.cut[k]);
-                if (s.yr) { s.done = t.date.slice(0, 4) == today.slice(0, 4); s.due = addm(t.date, 12) } else { s.done = t.date.slice(0, 7) == today.slice(0, 7); s.due = s.done ? addm(t.date, 1) : today.slice(0, 8) + t.date.slice(8) }
+                s.wk = t.rec == 'weekly'; if (s.yr) { s.done = t.date.slice(0, 4) == today.slice(0, 4); s.due = addm(t.date, 12) } else if (s.wk) { let d = addd(t.date, 7); s.done = d > today; while (d < today) d = addd(d, 7); s.due = d } else { s.done = t.date.slice(0, 7) == today.slice(0, 7); s.due = s.done ? addm(t.date, 1) : today.slice(0, 8) + t.date.slice(8) }
                 s.days = Math.round((new Date(s.due + 'T12:00') - new Date(today + 'T12:00')) / 864e5); return s
             })
         }
         function vSub() {
             const A = series(), hid = A.filter(s => s.cu && s.days < 0), act = A.filter(s => !hid.includes(s));
             // A cancelled bill stops counting, except a yearly one you have already paid for: that money is spent until the year it covers ends.
-            const counted = s => !s.cu || (s.yr && s.done), live = A.filter(counted), mon = live.filter(s => !s.yr), yrl = live.filter(s => s.yr);
-            const mT = sum(mon, s => -s.t.amt), yT = sum(yrl, s => -s.t.amt), pm = mT + yT / 12, py = mT * 12 + yT;
-            const cutY = sum(A.filter(s => !counted(s)), s => s.yr ? -s.t.amt : -s.t.amt * 12);
-            const fl = s => !S.bf || (S.bf == 'y') == s.yr;
+            const counted = s => !s.cu || (s.yr && s.done), live = A.filter(counted), mon = live.filter(s => !s.yr && !s.wk), wkl = live.filter(s => s.wk), yrl = live.filter(s => s.yr);
+            const mT = sum(mon, s => -s.t.amt), wT = sum(wkl, s => -s.t.amt), yT = sum(yrl, s => -s.t.amt), pm = mT + wT * 52 / 12 + yT / 12, py = mT * 12 + wT * 52 + yT;
+            const cutY = sum(A.filter(s => !counted(s)), s => s.yr ? -s.t.amt : s.wk ? -s.t.amt * 52 : -s.t.amt * 12);
+            const fl = s => !S.bf || (S.bf == 'y' ? s.yr : S.bf == 'w' ? s.wk : !s.yr && !s.wk);
             const row = s => {
                 const c = cat(s.t.cat), cu = s.cu, a = -s.t.amt, prepaid = cu && s.yr && s.done;
                 const st = prepaid ? 'cancelled · paid until ' + s.due.slice(5) : s.done ? 'paid ' + s.t.date.slice(5) : (s.days < 0 ? (cu ? 'cut · no longer paid' : 'due ' + s.due.slice(5) + ' (late)') : 'in ' + s.days + ' days');
-                return `<div class="row tint${cu ? ' ex' : ''}" ${tn(c)}>${bub(c)}<div class="g1"><b style="${cu ? 'text-decoration:line-through' : ''}">${esc(s.t.desc || c.n)}</b><small>${s.yr ? 'Yearly' : 'Monthly'} · ${st}</small></div><div style="text-align:right"><span>${fm(a)}<small style="display:inline"> / ${s.yr ? 'year' : 'month'}</small></span><small>${s.yr ? fm(a / 12) + ' / month' : fm(a * 12) + ' / year'}</small></div><button data-a="cut" data-k="${esc(s.k)}" title="Mark to cut">${cu ? '↩︎' : '✂︎'}</button></div>`
+                return `<div class="row tint${cu ? ' ex' : ''}" ${tn(c)}>${bub(c)}<div class="g1"><b style="${cu ? 'text-decoration:line-through' : ''}">${esc(s.t.desc || c.n)}</b><small>${s.yr ? 'Yearly' : s.wk ? 'Weekly' : 'Monthly'} · ${st}</small></div><div style="text-align:right"><span>${fm(a)}<small style="display:inline"> / ${s.yr ? 'year' : s.wk ? 'week' : 'month'}</small></span><small>${s.yr ? fm(a / 12) + ' / month' : s.wk ? fm(a * 52 / 12) + ' / month' : fm(a * 12) + ' / year'}</small></div><button data-a="cut" data-k="${esc(s.k)}" title="Mark to cut">${cu ? '↩︎' : '✂︎'}</button></div>`
             };
             const tile = (v, t, n, tot, per) => `<button data-a="bf" data-v="${v}" class="bt${S.bf == v ? ' on' : ''}"><small>${t}</small><b>${fm(tot)}</b><small>${n} bill${n == 1 ? '' : 's'} · ${per}</small></button>`;
-            return hd('Bills & subscriptions') + card(`<small>Monthly cost</small><h2>${fm(pm)}</h2><small>${fm(py)} per year${cutY ? ` · ✂︎ ${fm(cutY)}/yr cancelled` : ''}</small><div class="bt2">${tile('m', 'Monthly bills', mon.length, mT, fm(mT * 12) + ' / year')}${tile('y', 'Yearly bills', yrl.length, yT, fm(yT / 12) + ' / month')}</div>${S.bf ? '<small style="margin-top:8px">Showing only ' + (S.bf == 'y' ? 'yearly' : 'monthly') + ' bills · tap the box again to show all</small>' : ''}`)
+            return hd('Bills & subscriptions') + card(`<small>Monthly cost</small><h2>${fm(pm)}</h2><small>${fm(py)} per year${cutY ? ` · ✂︎ ${fm(cutY)}/yr cancelled` : ''}</small><div class="bt2">${tile('m', 'Monthly bills', mon.length, mT, fm(mT * 12) + ' / year')}${wkl.length ? tile('w', 'Weekly bills', wkl.length, wT, fm(wT * 52 / 12) + ' / month') : ''}${tile('y', 'Yearly bills', yrl.length, yT, fm(yT / 12) + ' / month')}</div>${S.bf ? '<small style="margin-top:8px">Showing only ' + (S.bf == 'y' ? 'yearly' : S.bf == 'w' ? 'weekly' : 'monthly') + ' bills · tap the box again to show all</small>' : ''}`)
                 + card('<h2>Upcoming</h2>' + (act.filter(s => !s.done && fl(s)).sort((a, b) => a.days - b.days).map(row).join('') || '<small>Nothing upcoming.</small>'))
                 + card('<h2>Complete</h2>' + (act.filter(s => s.done && fl(s)).map(row).join('') || '<small>None paid yet this period.</small>'))
-                + (hid.length ? `<button class="pill" data-a="tsc" style="display:block;margin:8px auto">${S.sc ? 'Hide' : 'Show'} ${hid.length} ended cut bill${hid.length > 1 ? 's' : ''}</button>` : '') + (S.sc && hid.length ? card('<h2>Cut &amp; ended</h2>' + hid.filter(fl).map(row).join('')) : '') + '<small style="text-align:center">Mark a transaction as monthly/annual to see it here.</small>'
+                + (hid.length ? `<button class="pill" data-a="tsc" style="display:block;margin:8px auto">${S.sc ? 'Hide' : 'Show'} ${hid.length} ended cut bill${hid.length > 1 ? 's' : ''}</button>` : '') + (S.sc && hid.length ? card('<h2>Cut &amp; ended</h2>' + hid.filter(fl).map(row).join('')) : '') + '<small style="text-align:center">Set a transaction to repeat weekly, monthly or yearly to see it here.</small>'
         }
 
         function carry(id, m) { const b = S.m.bud[id]; if (!b || !b.r) return 0; let c = 0, y = S.m.start || pk(S.tx.reduce((a, t) => t.date < a ? t.date : a, '9999-12-31')), n = 0; while (y < m && n++ < 120) { c += b.a - sp(id, y); y = nx(y) } return c }
@@ -1470,7 +1691,7 @@
 
         function vSet() {
             const m = S.m; return hd('Settings') + Object.keys(GN).filter(g => g != '?').map(g => card(`<div class="row"><h2 class="g1">${GN[g]}</h2><button class="pill" data-a="nc" data-g="${g}">＋ New</button></div>` + m.cats.filter(c => c.g == g).map(c => `<div class="row" data-a="ec" data-id="${c.id}">${bub(c)}<div class="g1"><b>${esc(c.n)}</b><small>${esc(c.s.join(', ')) || 'No subcategories'}</small></div>›</div>`).join(''))).join('')
-                + card(`<div class="row"><h2 class="g1">Tags</h2><button class="pill" data-a="nt2">＋ New</button></div><div class="chips">${m.tags.map(g => `<button class="tab" data-a="dtg" data-v="${esc(g)}">#${esc(g)} ✕</button>`).join('') || '<small>No tags yet.</small>'}</div>`) + card(`<h2>Tab colors</h2>${[['tx', 'Activity'], ['rep', 'Flow'], ['sub', 'Bills'], ['bud', 'Budget'], ['sav', 'Savings']].map(([k, n]) => `<div class="row"><span class="g1">${n}</span><input type="color" data-tc="${k}" value="${tcol(k)}" style="width:56px;height:36px;padding:3px"></div>`).join('')}<button class="pill" data-a="rtc" style="margin-top:8px">Reset to defaults</button>`) + card(`<h2>Budget period</h2><small style="margin:4px 0 10px">Day your month starts. Choose 25 if you’re paid on the 25th, so each period runs from payday to the day before the next one.</small><select id="sd">${[...Array(28)].map((_, i) => `<option value="${i + 1}" ${(m.sd || 1) == i + 1 ? 'selected' : ''}>${i ? 'Day ' + (i + 1) : 'Day 1 (calendar month)'}</option>`).join('')}</select>`) + card(`<small>Tracking starts (rollover is counted from here)</small><input type="month" id="st" value="${m.start || ''}"><button class="btn d" data-a="out" style="width:100%;margin-top:12px">Sign out</button>`)
+                + card(`<div class="row"><h2 class="g1">Tags</h2><button class="pill" data-a="nt2">＋ New</button></div><div class="chips">${m.tags.map(g => `<button class="tab" data-a="dtg" data-v="${esc(g)}">#${esc(g)} ✕</button>`).join('') || '<small>No tags yet.</small>'}</div>`)  + card(`<h2>Budget period</h2><small style="margin:4px 0 10px">Day your month starts. Choose 25 if you’re paid on the 25th, so each period runs from payday to the day before the next one.</small><select id="sd">${[...Array(28)].map((_, i) => `<option value="${i + 1}" ${(m.sd || 1) == i + 1 ? 'selected' : ''}>${i ? 'Day ' + (i + 1) : 'Day 1 (calendar month)'}</option>`).join('')}</select>`) + card(`<small>Tracking starts (rollover is counted from here)</small><input type="month" id="st" value="${m.start || ''}"><button class="btn d" data-a="out" style="width:100%;margin-top:12px">Sign out</button>`)
         }
 
         function render() { if (!S.m) return; $('#app').innerHTML = ({ tx: vTx, rep: vRep, sub: vSub, bud: vBud, sav: vSav, set: vSet })[S.tab](); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v == S.tab)) }
@@ -1588,10 +1809,10 @@ ${c.g != 'i' ? `<select id="cg"><option value="a" ${c.g == 'a' ? 'selected' : ''
         const bscale = () => S.rng == 'y' ? 12 : S.rng == 'w' ? 12 / 52 : 1, bname = () => ({ y: 'Yearly', w: 'Weekly' }[S.rng] || 'Monthly'), r2 = v => Math.round(v * 100) / 100;
 
         function txSheet(t, rv) {
-            t = t || {}; X = { rv: !!rv, id: t.id, orig: t.id ? t : null, type: t.amt > 0 ? 'i' : 'e', amt: t.amt ? Math.abs(t.amt) : '', date: t.date || iso(new Date), cat: t.cat || '', sub: t.sub || '', tags: [...(t.tags || [])], desc: t.desc || '', rec: t.rec || 'none', ex: !!t.ex, from: t.from || '' };
+            t = t || {}; X = { rv: !!rv, id: t.id, orig: t.id ? t : null, type: t.type || (t.amt > 0 ? 'i' : 'e'), amt: t.amt ? Math.abs(t.amt) : '', date: t.date || iso(new Date), cat: t.cat || '', sub: t.sub || '', tags: [...(t.tags || [])], desc: t.desc || '', rec: t.rec || 'none', ex: !!t.ex, from: t.from || '' };
             txDraw(); if (!t.id) setTimeout(() => $('#fa') && $('#fa').focus(), 60)
         }
-        function txSync() { if ($('#fa')) { X.amt = $('#fa').value; X.date = $('#fd').value; X.desc = $('#fn').value; X.rec = $('#fr').value; X.from = $('#fg') ? $('#fg').value : ''; X.ex = $('#fx').checked || !!X.from } }
+        function txSync() { if ($('#fa')) { X.amt = $('#fa').value; X.date = $('#fd').value; X.desc = $('#fn').value; X.rec = $('#fr') ? $('#fr').value : X.rec; X.from = $('#fg') ? $('#fg').value : ''; X.ex = $('#fx').checked || !!X.from } }
         function barHtml() {
             const c = X.cat; if (!c || X.type == 'i') return ''; const k = cat(c), m = pk(X.date || iso(new Date)), b = S.m.bud[c];
             if (!b || !b.a) return `<div class="bgt"><small style="padding:12px 16px">No budget set for ${esc(k.n)} yet – set one in Budget.</small></div>`;
@@ -1600,15 +1821,18 @@ ${c.g != 'i' ? `<select id="cg"><option value="a" ${c.g == 'a' ? 'selected' : ''
         }
         function txDraw() {
             const i = X.type == 'i', cs = S.m.cats.filter(c => (c.g == 'i') == i), k = cat(X.cat), gs = Object.keys(GN).filter(g => cs.some(c => c.g == g));
-            sheet(`<div class="row2" style="align-items:center"><button class="ic" data-a="close">✕</button><div class="seg" style="flex:1"><button data-a="tty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="tty" data-v="i" class="${i ? 'on' : ''}">Income</button></div></div>
-${X.rv ? `<div class="rv" id="rv"><small>${X.orig.date} · ${S.tx.filter(t => !t.rev).length} to review</small><b>${esc(X.orig.desc)}</b><small>Swipe right to approve · left to skip</small></div>` : ''}<div class="amt ${i ? 'inc' : 'exp'}"><div><span>CHF</span><input id="fa" type="number" step="0.01" inputmode="decimal" placeholder="0" value="${X.amt}"></div></div>
+            sheet(`<div class="row2" style="align-items:center"><button class="ic" data-a="close" aria-label="Close">✕</button><div class="seg" style="flex:1"><button data-a="tty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="tty" data-v="i" class="${i ? 'on' : ''}">Income</button></div></div>
+${X.rv ? `<div class="rv" id="rv"><small>${X.orig.date} · ${S.tx.filter(t => !t.rev).length} to review</small><b>${esc(X.orig.desc)}</b><small>Swipe right to approve · left to skip</small></div>` : ''}
+<div class="fhd">${X.cat ? bub(k) : '<i class="bub more">?</i>'}<select id="fc" aria-label="Category"><option value="">Choose category…</option>${gs.map(g => `<optgroup label="${GN[g]}">${cs.filter(c => c.g == g).map(c => `<option value="${c.id}" ${c.id == X.cat ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+<div class="amt ${i ? 'inc' : 'exp'}"><div><span>CHF</span><input id="fa" type="number" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount" value="${X.amt}"></div></div>
 <div id="bar">${barHtml()}</div>
-<div class="sec"><select id="fc"><option value="">Choose category…</option>${gs.map(g => `<optgroup label="${GN[g]}">${cs.filter(c => c.g == g).map(c => `<option value="${c.id}" ${c.id == X.cat ? 'selected' : ''}>${c.i} ${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select>
-${X.cat ? `<div class="chips">${k.s.map(s => `<button data-a="ts" data-v="${esc(s)}" class="tab ${s == X.sub ? 'on' : ''}">${esc(s)}</button>`).join('')}<button data-a="ns" class="tab">＋ Sub</button></div>` : ''}</div>
-<div class="sec"><input id="fn" placeholder="Add a description…" value="${esc(X.desc)}"><div class="row2"><input id="fd" type="date" value="${X.date}"><select id="fr"><option value="none">One-off</option><option value="monthly" ${X.rec == 'monthly' ? 'selected' : ''}>Monthly bill</option><option value="annual" ${X.rec == 'annual' ? 'selected' : ''}>Annual bill</option></select></div></div>
-<div class="chips">${S.m.tags.map(g => `<button data-a="tg" data-v="${esc(g)}" class="tab ${X.tags.includes(g) ? 'on' : ''}">#${esc(g)}</button>`).join('')}<button data-a="nt" class="tab">＋ Tag</button></div>
+${X.cat ? `<div class="lb">Subcategory</div><div class="chips">${k.s.map(s => `<button data-a="ts" data-v="${esc(s)}" class="tab ${s == X.sub ? 'on' : ''}">${esc(s)}</button>`).join('')}<button data-a="ns" class="tab">＋ Sub</button></div>` : ''}
+<div class="lb">Description</div><input id="fn" placeholder="What was it?" value="${esc(X.desc)}">
+<div class="lb">Date</div><input id="fd" type="date" value="${X.date}">
+<div class="lb">Repeats</div><div class="chips">${[['none', 'One-off'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['annual', 'Yearly']].map(([v, n]) => `<button data-a="trec" data-v="${v}" class="tab ${X.rec == v ? 'on' : ''}">${n}</button>`).join('')}</div>
+<div class="lb">Tags</div><div class="chips">${S.m.tags.map(g => `<button data-a="tg" data-v="${esc(g)}" class="tab ${X.tags.includes(g) ? 'on' : ''}">#${esc(g)}</button>`).join('')}<button data-a="nt" class="tab">＋ Tag</button></div>
+<div class="lb">More</div><label class="sw"><span>Exclude from statistics</span><input type="checkbox" id="fx" ${X.ex || X.from ? 'checked' : ''}></label>${i ? '' : `<select id="fg" aria-label="Paid from savings"><option value="">Not paid from savings</option>${S.m.goals.map(g => `<option value="${g.id}" ${X.from == g.id ? 'selected' : ''}>Paid from: ${g.i} ${esc(g.n)}</option>`).join('')}</select>`}<small>Excluded stays in your list but doesn’t count in balance, budget or Flow. “Paid from” also takes it out of that savings goal.</small>
 ${X.rv ? `<div class="row2"><button class="btn d" data-a="skip" style="color:var(--tx)">Skip</button><button class="btn" data-a="ok">Approve</button></div><button class="pill" data-a="dtx" data-id="${X.id}" style="color:var(--r);justify-self:center">Delete transaction</button>` : `<div class="row2"><button class="btn" data-a="stx">Save</button>${X.id ? `<button class="btn d" data-a="dtx" data-id="${X.id}">Delete</button>` : ''}</div>`}
-<div class="sec"><label class="sw"><span>Exclude from statistics</span><input type="checkbox" id="fx" ${X.ex || X.from ? 'checked' : ''}></label>${i ? '' : `<select id="fg"><option value="">Not paid from savings</option>${S.m.goals.map(g => `<option value="${g.id}" ${X.from == g.id ? 'selected' : ''}>Paid from: ${g.i} ${esc(g.n)}</option>`).join('')}</select>`}<small>Stays in your list, but doesn’t count in balance, budget or Flow. “Paid from” also withdraws it from that savings goal.</small></div>
 `); if (X.rv) bindRv()
         }
         document.addEventListener('change', e => { if (e.target.id == 'fc') { txSync(); X.cat = e.target.value; X.sub = ''; txDraw() } });
@@ -1669,6 +1893,30 @@ ${k && k.s.length ? `<div class="chips">${k.s.map(s => `<button data-a="fsub" da
             spool: () => { const ids = [...document.querySelectorAll('.pm:checked')].map(x => x.value); S.m.pool = ids.length ? { a: Math.round((+$('#pa').value || 0) / bscale() * 1e6) / 1e6, ids } : null; saveM(); H.close(); render() },
             dpool: () => { S.m.pool = null; saveM(); H.close(); render() }
         });
+
+        // ---- forest redesign: category icons, Mochi's mood, quick log
+        const MI = { ijob: 'job', isidejob: 'job', ifriendsfamily: 'heart', asubscriptions: 'tv', atransportation: 'tram', vtransportation: 'tram', vhouse: 'house', vgroceries: 'groc', veatingout: 'food', vhealth: 'health', vhobbies: 'art', vleisure: 'ticket', vshoppingmisc: 'bag', veducationstudy: 'books', vdatenight: 'candle' };
+        const icn = c => MI[c.id] || (/date/i.test(c.n || '') ? 'candle' : '');
+        const sh2 = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const MT = { veatingout: 'Can we cook tonight?', vgroceries: 'Shopping list next time?', vshoppingmisc: 'Do we really need it?', vtransportation: 'Walk a bit?', atransportation: 'Walk a bit?', vhobbies: 'Hobby break this week?', vleisure: 'Cosy night in instead?', vhouse: 'Let’s look at the house costs.', vhealth: 'Look after yourself, but watch this one.', asubscriptions: 'Cancel one we don’t use?', veducationstudy: 'Learning is worth it, but go easy.', pool: 'Let’s slow the fun spending.' };
+        // Mochi looks at this month's budgets: over budget beats nearly there, which beats a full review pile.
+        function mood() {
+            const m = pk(iso(new Date)), pool = S.m.pool && S.m.pool.ids && S.m.pool.ids.length ? S.m.pool : null, L = [];
+            S.m.cats.filter(c => c.g != 'i' && !(pool && pool.ids.includes(c.id))).forEach(c => { const b = S.m.bud[c.id]; if (b && b.a) L.push({ id: c.id, n: c.n, p: b.a + carry(c.id, m), a: sp(c.id, m) }) });
+            if (pool && pool.a) L.push({ id: 'pool', n: 'Flexible pool', p: pool.a, a: sum(pool.ids, id => sp(id, m)) });
+            const ov = L.filter(x => x.p > 0 && x.a > x.p + .005).sort((x, y) => (y.a - y.p) - (x.a - x.p)), nr = S.tx.filter(t => !t.rev).length;
+            if (ov.length) { const x = ov[0]; return ['mad', `<b>${esc(x.n)} is ${fm(x.a - x.p)} over!</b> ${MT[x.id] || 'Let’s slow down a bit.'}${ov.length > 1 ? ` (+${ov.length - 1} more over)` : ''}`] }
+            const cl = L.filter(x => x.p > 0 && x.a >= x.p * .85).sort((x, y) => y.a / y.p - x.a / x.p);
+            if (cl.length) { const x = cl[0]; return ['worry', `<b>${esc(x.n)}: only ${fm(Math.max(0, x.p - x.a))} left.</b> Careful this month!`] }
+            if (nr >= 10) return ['happy', `<b>${nr} new ones to sort.</b> Help me review?`];
+            return ['happy', L.length ? `<b>${fm(sum(L, x => Math.max(0, x.p - x.a)))} left</b> in your budgets this month. Purr-fect!` : 'Hi! Log something and I’ll keep watch.']
+        }
+        const mochiHtml = () => { const [k, t] = mood(); return `<svg class="mochi${k == 'happy' ? ' bob' : ''}" aria-hidden="true"><use href="#mochi${k == 'happy' ? '' : '-' + k}"/></svg><div class="say ${k}" role="status">${t}</div>` };
+        function qSheet() {
+            const i = S.qt == 'i', cs = S.m.cats.filter(c => (c.g == 'i') == i), t0 = iso(new Date), td = -sum(S.tx.filter(t => t.date == t0 && t.amt < 0 && !t.ex), t => t.amt);
+            sheet(`<div class="qhd"><div><h2>Quick log</h2><small>Today so far · ${fm(td)} spent</small></div><svg class="qmons" aria-hidden="true"><use href="#monstera"/></svg></div><div class="seg"><button data-a="qty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="qty" data-v="i" class="${i ? 'on' : ''}">Income</button></div><div class="qgrid">${cs.map(c => `<button data-a="qc" data-id="${c.id}">${bub(c)}<span>${esc(c.n)}</span></button>`).join('')}<button data-a="qc" data-id=""><i class="bub more"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i><span>Other</span></button></div><small style="text-align:center">Tap a category to log it for today.</small>`)
+        }
+        Object.assign(H, { quick: () => { S.qt = S.qt || 'e'; qSheet() }, qty: e => { S.qt = e.dataset.v; qSheet() }, qc: e => txSheet({ cat: e.dataset.id, type: S.qt }), trec: e => { txSync(); X.rec = e.dataset.v; txDraw() } });
         document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (el && H[el.dataset.a]) H[el.dataset.a](el) });
         document.addEventListener('keydown', e => { if (e.key == 'Enter' && (e.target.id == 'pw' || e.target.id == 'em')) H.login() });
         document.addEventListener('change', e => {
