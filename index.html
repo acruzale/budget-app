@@ -1364,6 +1364,9 @@
         .leaf.r { right: max(-14px, calc(50% - 330px)) }
         .leaf.b { left: max(-22px, calc(50% - 318px)); top: auto; bottom: 150px; width: 70px; height: 100px; rotate: 18deg; animation-duration: 9s; transform-origin: 0 100% }
         .leaf.t { right: max(-20px, calc(50% - 320px)); top: 34vh; width: 64px; height: 92px; animation-duration: 8s; transform-origin: 100% 100% }
+        .card { background: #1f3d2d }
+        .cov svg { width: 64px; height: 64px }
+        .bub.sm svg { width: 22px; height: 22px }
     </style>
 </head>
 
@@ -1467,7 +1470,12 @@
  <circle cx="59" cy="53" r="2.6" fill="#fff" stroke="none"/><circle cx="107" cy="53" r="2.6" fill="#fff" stroke="none"/>
  <ellipse cx="42" cy="70" rx="8" ry="4.5" fill="#f6a5a5" stroke="none" opacity=".75"/><ellipse cx="118" cy="70" rx="8" ry="4.5" fill="#f6a5a5" stroke="none" opacity=".75"/>
  <path d="M72 71q8-5 16 0" fill="none" stroke-width="4"/><path d="M46 42l14 4M114 42l-14 4" fill="none" stroke-width="4"/><path d="M134 30c5 7 6 12 1 15-5-2-5-8-1-15z" fill="#9fd4f0" stroke-width="3"/>
-</g></symbol><symbol id="n-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
+</g></symbol><symbol id="i-buoy" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="16" fill="#fbeedd"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#f2836b" stroke-width="9" stroke-dasharray="9.03 9.03" stroke-linecap="butt"/><circle cx="24" cy="24" r="16" fill="none"/><circle cx="24" cy="24" r="7" fill="#bcd9ec"/></g></symbol>
+<symbol id="i-mount" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 39 18 13l8 12 5-7 13 21z" fill="#8fbf8a"/><path d="M18 13l-5 9 3-1 2 3 3-3 2 1z" fill="#fff"/><path d="M31 18l-2 4 2-1 2 2z" fill="#fff"/></g></symbol>
+<symbol id="i-cap" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24v8c0 3 6 6 12 6s12-3 12-6v-8" fill="#7db8e6"/><path d="M4 20 24 11l20 9-20 9z" fill="#5a6fb0"/><path d="M40 21v10" fill="none"/><circle cx="40" cy="33" r="2.4" fill="#f3c46b"/></g></symbol>
+<symbol id="i-bank" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 18 24 8l18 10z" fill="#c9a7ff"/><path d="M11 20v14M19 20v14M29 20v14M37 20v14" fill="none"/><rect x="7" y="34" width="34" height="5" rx="1.5" fill="#d9caf0"/></g></symbol>
+<symbol id="i-palm" viewBox="0 0 48 48"><g stroke="#2b2a22" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 41h32" fill="none"/><path d="M23 41c0-10 1-18 5-25" fill="none" stroke-width="3"/><path d="M28 16c-6-6-15-4-17 2 6-2 11-1 17-2z" fill="#7cc48a"/><path d="M28 16c6-6 15-4 17 2-6-2-11-1-17-2z" fill="#a8dcae"/><path d="M28 16c-2-6 2-11 8-11-1 5-4 8-8 11z" fill="#7cc48a"/><circle cx="25" cy="19" r="2.6" fill="#b07d56"/></g></symbol>
+<symbol id="n-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
 </svg>
     <main id="app"></main>
     <nav id="nv" hidden>
@@ -1690,7 +1698,7 @@
         function vSav() {
             const m = ym(), left = sum(S.tx.filter(t => pk(t.date) == m && !t.ex), t => t.amt) - sum(S.m.goals.flatMap(g => g.c).filter(c => pk(c.d) == m && !c.tx && !c.o), c => c.a);
             const B = bal(), FG = '#62d6a4', seg = a => `<div style="display:flex;gap:3px;height:26px;margin:12px 0 14px">${a.filter(x => x.v > 0).map(x => `<i style="flex:${x.v};background:${x.c};border-radius:9px;min-width:8px"></i>`).join('')}</div>`,
-                li = x => `<div class="row"><span style="width:14px;height:14px;border-radius:50%;background:${x.c};flex:none"></span><b class="g1" style="display:flex;align-items:center;gap:8px">${x.i ? `<i class="bub sm" style="background:color-mix(in srgb,${x.c} 45%,#f4ecdb)">${x.i}</i>` : ''}${esc(x.n)}${x.out ? ' <small style="display:inline">· to pay</small>' : ''}</b><b>${sh0(x.v)}</b></div>`;
+                li = x => `<div class="row"><span style="width:14px;height:14px;border-radius:50%;background:${x.c};flex:none"></span><b class="g1" style="display:flex;align-items:center;gap:8px">${x.i ? `<i class="bub sm" style="background:color-mix(in srgb,${x.c} 45%,#f4ecdb)">${gi2(x.n, x.i)}</i>` : ''}${esc(x.n)}${x.out ? ' <small style="display:inline">· to pay</small>' : ''}</b><b>${sh0(x.v)}</b></div>`;
             const jars = S.m.goals.map((g, i) => ({ n: g.n, i: g.i, v: sum(g.c, c => c.a), c: gcol(g, i), out: !!g.out })).filter(x => Math.abs(x.v) > .005);
             let top;
             if (B == null) top = card(`<small>Tell me what’s in your account today and I’ll keep track from there.</small><button class="pill p" data-a="bal" style="display:block;margin:10px auto 0">Set my balance</button>`);
@@ -1703,7 +1711,7 @@
                 + card(`<small>Unallocated this month</small><h2 class="${left < 0 ? 'r' : 'g'}">${fm(left)}</h2><small>Income minus spending minus money already set aside.</small>`)
                 + S.m.goals.map((g, gi) => {
                     const s = sum(g.c, c => c.a); let run = 0; const tl = g.c.map((c, i) => ({ ...c, i })).sort((a, b) => a.d.localeCompare(b.d)).map(c => ({ ...c, run: run += c.a })).reverse();
-                    return card(`<div class="cov" style="${g.img ? `background-image:url(${g.img})` : ''}">${g.img ? '' : g.i}</div><div class="row" data-a="eg" data-id="${g.id}"><i class="bub" style="background:color-mix(in srgb,${gcol(g, gi)} 45%,#f4ecdb)">${g.i}</i><div class="g1"><h2>${esc(g.n)}</h2><small>${fm(s)} of ${fm(g.t)}${g.out ? ' · to pay out' : ''}</small>${g.due ? `<small>${sugg(g)}</small>` : ''}</div><b>${g.t ? Math.round(s / g.t * 100) : 0}%</b></div><div class="bar"><i style="width:${g.t ? Math.min(100, s / g.t * 100) : 0}%"></i></div>
+                    return card(`<div class="cov" style="${g.img ? `background-image:url(${g.img})` : ''}">${g.img ? '' : gi2(g.n, g.i)}</div><div class="row" data-a="eg" data-id="${g.id}"><i class="bub" style="background:color-mix(in srgb,${gcol(g, gi)} 45%,#f4ecdb)">${gi2(g.n, g.i)}</i><div class="g1"><h2>${esc(g.n)}</h2><small>${fm(s)} of ${fm(g.t)}${g.out ? ' · to pay out' : ''}</small>${g.due ? `<small>${sugg(g)}</small>` : ''}</div><b>${g.t ? Math.round(s / g.t * 100) : 0}%</b></div><div class="bar"><i style="width:${g.t ? Math.min(100, s / g.t * 100) : 0}%"></i></div>
 <button class="pill p" data-a="cn" data-g="${g.id}" style="margin:6px 0">＋ Add money</button>${gi > 0 ? `<button class="pill" data-a="gmv" data-id="${g.id}" data-d="-1" style="margin:6px 0 6px 6px">▲ up</button>` : ''}${gi < S.m.goals.length - 1 ? `<button class="pill" data-a="gmv" data-id="${g.id}" data-d="1" style="margin:6px 0 6px 6px">▼ down</button>` : ''}<div class="tl">${tl.slice(0, 8).map(c => `<div data-a="cn" data-g="${g.id}" data-i="${c.i}"><span>${c.d}${c.o ? ' · opening balance' : ''}</span><span class="${c.a < 0 ? 'r' : 'g'}">${c.a > 0 ? '+' : ''}${fm(c.a)} <small style="display:inline">→ ${fm(c.run)}</small></span></div>`).join('') || '<small>No contributions yet.</small>'}</div>`)
                 }).join('')
                 + '<div class="act"><button class="pill" data-a="eg">＋ New goal</button></div>'
@@ -1916,6 +1924,7 @@ ${k && k.s.length ? `<div class="chips">${k.s.map(s => `<button data-a="fsub" da
 
         // ---- forest redesign: category icons, Mochi's mood, quick log
         const MI = { ijob: 'job', isidejob: 'job', ifriendsfamily: 'heart', asubscriptions: 'tv', atransportation: 'tram', vtransportation: 'tram', vhouse: 'house', vgroceries: 'groc', veatingout: 'food', vhealth: 'health', vhobbies: 'art', vleisure: 'ticket', vshoppingmisc: 'bag', veducationstudy: 'books', vdatenight: 'candle' };
+        const gi2 = (n, e) => { n = n || ''; const k = /emerg|notfall/i.test(n) ? 'buoy' : /3a|pillar|pension/i.test(n) ? 'mount' : /diploma|pgdip|study|school|course/i.test(n) ? 'cap' : /tax/i.test(n) ? 'bank' : /vacation|holiday|trip|travel|ferien/i.test(n) ? 'palm' : ''; return k ? `<svg aria-hidden="true"><use href="#i-${k}"/></svg>` : e };
         const icn = c => MI[c.id] || (/date/i.test(c.n || '') ? 'candle' : '');
         const sh2 = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const MT = { veatingout: 'Can we cook tonight?', vgroceries: 'Shopping list next time?', vshoppingmisc: 'Do we really need it?', vtransportation: 'Walk a bit?', atransportation: 'Walk a bit?', vhobbies: 'Hobby break this week?', vleisure: 'Cosy night in instead?', vhouse: 'Let’s look at the house costs.', vhealth: 'Look after yourself, but watch this one.', asubscriptions: 'Cancel one we don’t use?', veducationstudy: 'Learning is worth it, but go easy.', pool: 'Let’s slow the fun spending.' };
