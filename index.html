@@ -1367,6 +1367,11 @@
         .card { background: #1f3d2d }
         .cov svg { width: 64px; height: 64px }
         .bub.sm svg { width: 22px; height: 22px }
+        .pn::before { display: none }
+        .pn { overscroll-behavior: contain }
+        .grip { height: 30px; margin: -20px -18px -8px; display: grid; place-items: center; cursor: grab; touch-action: none }
+        .grip::before { content: ""; width: 44px; height: 5px; border-radius: 9px; background: #cfc4ad }
+        .grip:active { cursor: grabbing }
     </style>
 </head>
 
@@ -1725,7 +1730,8 @@
         function render() { if (!S.m) return; $('#app').innerHTML = ({ tx: vTx, rep: vRep, sub: vSub, bud: vBud, sav: vSav, set: vSet })[S.tab](); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v == S.tab)) }
 
         // ---- sheets
-        const sheet = h => { $('#pn').innerHTML = h; $('#md').hidden = false };
+        let shTok = 0; const sheetReset = () => { const p = $('#pn'), b = $('#md .bk'); p.style.transition = p.style.transform = ''; b.style.transition = b.style.opacity = '' };
+        const sheet = h => { shTok++; $('#pn').innerHTML = '<div class="grip" aria-hidden="true"></div>' + h; sheetReset(); $('#md').hidden = false };
         const catopts = (sel, e) => `<option value="">${e || 'Choose category…'}</option>` + S.m.cats.map(c => `<option value="${c.id}" ${c.id == sel ? 'selected' : ''}>${c.i} ${esc(c.n)} (${GN[c.g]})</option>`).join('');
         const subopts = (id, sel) => '<option value="">No subcategory</option>' + cat(id).s.map(s => `<option ${s == sel ? 'selected' : ''}>${esc(s)}</option>`).join('');
         function rev() { const q = S.tx.filter(t => !t.rev).sort((a, b) => b.date.localeCompare(a.date)); if (!q.length) { sheet('<h2>All caught up ✓</h2><button class="btn" data-a="close">Done</button>'); return } txSheet(q[S.ri % q.length], true) }
@@ -1946,6 +1952,46 @@ ${k && k.s.length ? `<div class="chips">${k.s.map(s => `<button data-a="fsub" da
             sheet(`<div class="qhd"><div><h2>Quick log</h2><small>Today so far · ${fm(td)} spent</small></div><svg class="qmons" aria-hidden="true"><use href="#monstera"/></svg></div><div class="seg"><button data-a="qty" data-v="e" class="${i ? '' : 'on'}">Expense</button><button data-a="qty" data-v="i" class="${i ? 'on' : ''}">Income</button></div><div class="qgrid">${cs.map(c => `<button data-a="qc" data-id="${c.id}">${bub(c)}<span>${esc(c.n)}${cs.some(o => o !== c && o.n == c.n) ? `<small>${c.g == 'a' ? 'fixed' : c.g == 'v' ? 'daily' : 'income'}</small>` : ''}</span></button>`).join('')}<button data-a="qc" data-id=""><i class="bub more"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></i><span>Other</span></button></div><small style="text-align:center">Tap a category to log it for today.</small>`)
         }
         Object.assign(H, { quick: () => { S.qt = S.qt || 'e'; qSheet() }, qty: e => { S.qt = e.dataset.v; qSheet() }, qc: e => txSheet({ cat: e.dataset.id, type: S.qt }), trec: e => { txSync(); X.rec = e.dataset.v; txDraw() } });
+
+        // ---- bottom sheet: slide away on close, drag down (or flick) to dismiss, springs back otherwise
+        function closeSheet(dur) {
+            const md = $('#md'); if (md.hidden) return; const p = $('#pn'), b = $('#md .bk'), t = shTok; dur = dur || 220;
+            p.style.transition = `transform ${dur}ms cubic-bezier(.3,.6,.5,1)`; p.style.transform = 'translateY(105%)';
+            b.style.transition = `opacity ${dur}ms`; b.style.opacity = '0';
+            setTimeout(() => { if (t == shTok) { md.hidden = true; sheetReset() } }, dur)
+        }
+        Object.assign(H, { close: () => closeSheet() });
+        (() => {
+            const p = $('#pn'), b = $('#md .bk'); let D = {};
+            const ty = () => new DOMMatrix(getComputedStyle(p).transform).m42 || 0;
+            p.addEventListener('pointerdown', e => {
+                if (e.button > 0) return; p.getAnimations().forEach(a => { if (a.animationName) a.finish() }); const g = !!e.target.closest('.grip');
+                D = { y0: e.clientY, x0: e.clientX, s: p.scrollTop, grip: g, no: !g && !!e.target.closest('input,select,textarea,#rv'), id: e.pointerId, pts: [[e.clientY, e.timeStamp]], t0: ty() }
+            });
+            p.addEventListener('pointermove', e => {
+                if (D.y0 == null || D.no || e.pointerId != D.id) return; const dy = e.clientY - D.y0, dx = e.clientX - D.x0;
+                if (!D.on) {
+                    if (D.s > 0 && !D.grip) { D.no = true; return }
+                    if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+                    if (dy > 0 && dy > Math.abs(dx)) { D.on = true; D.h = p.offsetHeight; p.setPointerCapture(e.pointerId); p.style.transition = b.style.transition = 'none' }
+                    else { D.no = true; return }
+                }
+                const raw = D.t0 + dy, off = raw >= 0 ? raw : -Math.pow(-raw, .7);   // rubber-band if pulled up past the top
+                D.off = off; p.style.transform = `translateY(${off}px)`; b.style.opacity = String(Math.max(0, 1 - off / D.h));
+                D.pts.push([e.clientY, e.timeStamp]); if (D.pts.length > 5) D.pts.shift()
+            });
+            const end = e => {
+                if (!D.on) { D = {}; return } const a = D.pts[0], z = D.pts[D.pts.length - 1], v = (z[0] - a[0]) / Math.max(1, z[1] - a[1]), off = D.off || 0, h = D.h;
+                if (e.type != 'pointercancel' && (off > h * .28 || (v > .45 && off > 12))) closeSheet(Math.round(Math.min(260, Math.max(120, (h - off) / Math.max(v, 1.2)))));
+                else { p.style.transition = 'transform .42s cubic-bezier(.22,1.25,.36,1)'; p.style.transform = ''; b.style.transition = 'opacity .3s'; b.style.opacity = '' }
+                const stop = ev => { ev.stopPropagation(); ev.preventDefault() }; window.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 350);
+                D = {}
+            };
+            p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end);
+            // keep the browser from scrolling or pull-to-refreshing while the sheet is being pulled down
+            p.addEventListener('touchmove', e => { if (D.on || (D.y0 != null && !D.no && (D.s <= 0 || D.grip) && e.touches[0].clientY > D.y0)) e.preventDefault() }, { passive: false });
+            document.addEventListener('keydown', e => { if (e.key == 'Escape' && !$('#md').hidden) H.close() });
+        })();
         document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (el && H[el.dataset.a]) H[el.dataset.a](el) });
         document.addEventListener('keydown', e => { if (e.key == 'Enter' && (e.target.id == 'pw' || e.target.id == 'em')) H.login() });
         document.addEventListener('change', e => {
