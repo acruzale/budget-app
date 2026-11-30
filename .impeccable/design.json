@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:00:00Z",
+  "title": "Design System: Flow",
+  "extensions": {
+    "colorMeta": {
+      "pine-night": { "role": "neutral", "displayName": "Pine Night", "tonalRamp": ["#08120d", "#0e1e16", "#13281d", "#1f3d2d", "#2f5640", "#4f7a60", "#86a892", "#c9dccf"] },
+      "moss-card": { "role": "neutral", "displayName": "Moss Card", "canonical": "#1f3d2df2", "tonalRamp": ["#0e1e16", "#163024", "#1f3d2d", "#2a4c39", "#3d634d", "#5f8670", "#94b3a0", "#d0e0d5"] },
+      "moss-raised": { "role": "neutral", "displayName": "Moss Raised", "tonalRamp": ["#10221a", "#1a3426", "#2a4c39", "#36604a", "#4d7a61", "#73997f", "#a6c2ad", "#d9e6dc"] },
+      "pine": { "role": "primary", "displayName": "Pine", "tonalRamp": ["#0f2618", "#1a3f28", "#245a39", "#2f6b45", "#4a8a5e", "#74ad83", "#a8d2b1", "#dcefe0"] },
+      "deep-pine": { "role": "neutral", "displayName": "Deep Pine", "tonalRamp": ["#0b1a12", "#13281d", "#1d3a2a", "#2a4f3a", "#41694f", "#68906f", "#9dbba2", "#d5e4d7"] },
+      "cream": { "role": "neutral", "displayName": "Cream", "tonalRamp": ["#3a3426", "#5e5541", "#8a7f66", "#b5aa8f", "#d6ccb2", "#e7ddc7", "#f4ecdb", "#fffaf0"] },
+      "paper-white": { "role": "neutral", "displayName": "Paper White" },
+      "paper-line": { "role": "neutral", "displayName": "Paper Line" },
+      "sage-mist": { "role": "neutral", "displayName": "Sage Mist" },
+      "butter": { "role": "primary", "displayName": "Butter", "tonalRamp": ["#3a2f0c", "#5e4c14", "#8a7224", "#b89a3e", "#dcc066", "#f3dc8f", "#f8e9b8", "#fcf5dd"] },
+      "butter-ink": { "role": "primary", "displayName": "Butter Ink" },
+      "coral": { "role": "secondary", "displayName": "Coral", "tonalRamp": ["#3a140c", "#6a2416", "#a8392a", "#d8604c", "#ff9a85", "#ffb5a5", "#ffd2c7", "#ffece7"] },
+      "coral-ink": { "role": "secondary", "displayName": "Coral Ink" },
+      "mint": { "role": "secondary", "displayName": "Mint", "tonalRamp": ["#123a20", "#1f5a33", "#2f7a4a", "#56a06c", "#80c492", "#a8e0b4", "#c9eccf", "#e8f7ea"] },
+      "honey": { "role": "secondary", "displayName": "Honey", "tonalRamp": ["#3a2600", "#5e3d00", "#7a5200", "#a8761e", "#d29c40", "#f3c46b", "#f8dba0", "#fcf0d6"] },
+      "bark-ink": { "role": "neutral", "displayName": "Bark Ink" },
+      "bark-muted": { "role": "neutral", "displayName": "Bark Muted" },
+      "paper-coral": { "role": "secondary", "displayName": "Paper Coral" },
+      "paper-mint": { "role": "secondary", "displayName": "Paper Mint" },
+      "paper-honey": { "role": "secondary", "displayName": "Paper Honey" },
+      "plan-spend": { "role": "tertiary", "displayName": "Plan Spend" },
+      "plan-goals": { "role": "tertiary", "displayName": "Plan Goals" },
+      "plan-free": { "role": "tertiary", "displayName": "Plan Free" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles in the header." },
+      "headline": { "displayName": "Headline", "purpose": "Card titles, category names in rows, Quick log and primary button labels." },
+      "figure": { "displayName": "Figure", "purpose": "Money figures read at a glance: Spent, Income, Balance, tri-column totals." },
+      "body": { "displayName": "Body", "purpose": "Row details, sheet copy, field values." },
+      "label": { "displayName": "Label", "purpose": "Field labels, segmented controls, chips, speech bubble." },
+      "nav-label": { "displayName": "Nav label", "purpose": "Tab bar labels under icons." }
+    },
+    "shadows": [
+      { "name": "lip-sm", "value": "inset 0 -4px 0 #00000018", "purpose": "Pressed bottom lip on butter pills; tiles use #00000014." },
+      { "name": "lip-lg", "value": "inset 0 -5px 0 #00000026", "purpose": "Pressed bottom lip on pine primary buttons." },
+      { "name": "nav-float", "value": "0 12px 28px -10px #000", "purpose": "The floating cream tab bar only." },
+      { "name": "knob", "value": "0 1px 3px #0003", "purpose": "Switch thumb only." }
+    ],
+    "motion": [
+      { "name": "sway", "value": "7s ease-in-out infinite alternate, rotate -4deg to 3deg", "purpose": "Edge branches (8s and 9s on the smaller pair)." },
+      { "name": "bob", "value": "3s ease-in-out infinite, translateY(-4px)", "purpose": "Monstera and happy Mochi." },
+      { "name": "sheet-up", "value": "0.28s cubic-bezier(.2,.8,.2,1), translateY(30px) to 0", "purpose": "Cream sheets entering." },
+      { "name": "switch", "value": "0.2s", "purpose": "Switch track colour and knob slide." },
+      { "name": "reduced-motion", "value": "animation: none", "purpose": "All looping and entrance animation stops under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "column", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Quick Log Button",
+      "kind": "button",
+      "refersTo": "button-quick",
+      "description": "The one butter action on Activity; widest slot in the action row.",
+      "html": "<button class=\"ds-quick\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2 5 14h6l-1 8 8-12h-6z\" fill=\"#3a2f0c\"/></svg>Quick log</button>",
+      "css": ".ds-quick { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: #f3dc8f; color: #3a2f0c; border: 0; border-radius: 16px; padding: 10px 14px; font: 600 16px Fredoka, Nunito, sans-serif; box-shadow: inset 0 -4px 0 #00000018; cursor: pointer; } .ds-quick svg { width: 18px; height: 18px; } .ds-quick:hover { background: #f6e3a3; } .ds-quick:active { box-shadow: inset 0 -1px 0 #00000018; transform: translateY(2px); } .ds-quick:focus-visible { outline: 2px solid #f3dc8f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pill Button",
+      "kind": "button",
+      "refersTo": "button-pill",
+      "description": "Secondary actions on the dark ground, with optional coral count badge.",
+      "html": "<button class=\"ds-pill\">Review <b class=\"ds-cnt\">12</b></button>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 7px; background: #ffffff0f; color: #f4ecdb; border: 1.5px solid #ffffff22; border-radius: 16px; padding: 10px 14px; font: 800 15px Nunito, sans-serif; cursor: pointer; } .ds-pill:hover { background: #ffffff1a; } .ds-pill:focus-visible { outline: 2px solid #f3dc8f; outline-offset: 2px; } .ds-cnt { background: #ff9a85; color: #3a140c; border-radius: 99px; padding: 1px 7px; font-size: 12px; font-weight: 800; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pine save/confirm button with a thick pressed lip.",
+      "html": "<button class=\"ds-btn\">Save</button>",
+      "css": ".ds-btn { background: #2f6b45; color: #f4ecdb; border: 0; border-radius: 20px; padding: 14px 28px; font: 600 18px Fredoka, Nunito, sans-serif; box-shadow: inset 0 -5px 0 #00000026; cursor: pointer; } .ds-btn:hover { background: #367a4f; } .ds-btn:active { box-shadow: inset 0 -2px 0 #00000026; transform: translateY(2px); } .ds-btn:focus-visible { outline: 2px solid #f3dc8f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-on",
+      "description": "Week / Month / Year range switch; active segment is a cream pill.",
+      "html": "<div class=\"ds-seg\"><button>Week</button><button class=\"on\">Month</button><button>Year</button></div>",
+      "css": ".ds-seg { display: inline-flex; background: #ffffff10; border: 1.5px solid #ffffff1a; border-radius: 99px; padding: 3px; } .ds-seg button { background: transparent; border: 0; border-radius: 99px; padding: 7px 12px; color: #bcd0c0; font: 800 14px Nunito, sans-serif; cursor: pointer; } .ds-seg button:hover { color: #f4ecdb; } .ds-seg button.on { background: #f4ecdb; color: #1d3a2a; } .ds-seg button:focus-visible { outline: 2px solid #f3dc8f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Category Tile Row",
+      "kind": "custom",
+      "refersTo": "category-tile",
+      "description": "Transaction row: pastel tile with dark-outlined illustration, Fredoka name, Nunito details, signed amount.",
+      "html": "<div class=\"ds-row\"><i class=\"ds-bub\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><g stroke=\"#2b2a22\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 19c-3-6 1-10 5-10 0 4-1 8-5 10z\" fill=\"#7cc48a\"/><path d=\"M14 18c0-5 4-9 10-9s10 4 10 9\" fill=\"none\"/><path d=\"M7 18h34l-4 19a3 3 0 0 1-3 2.5H14a3 3 0 0 1-3-2.5z\" fill=\"#f3a35b\"/><path d=\"M17 24v9M24 24v9M31 24v9\" fill=\"none\"/></g></svg></i><div class=\"ds-g1\"><b>Groceries</b><small>Migros</small></div><span class=\"ds-amt\">-42.10</span></div>",
+      "css": ".ds-row { display: flex; align-items: center; gap: 12px; background: #24452f; border: 1.5px solid #ffffff14; border-radius: 20px; padding: 8px 12px 8px 8px; color: #f4ecdb; font: 600 15px/1.4 Nunito, sans-serif; } .ds-bub { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px; background: color-mix(in srgb, #f3a35b 42%, #f4ecdb); border: 1.5px solid #2b2a2238; box-shadow: inset 0 -4px 0 #00000014; } .ds-bub svg { width: 32px; height: 32px; } .ds-g1 { flex: 1; min-width: 0; } .ds-g1 b { display: block; font: 600 17px Fredoka, sans-serif; } .ds-g1 small { display: block; color: #bcd0c0; font-size: 12.5px; font-weight: 600; } .ds-amt { font-weight: 800; font-variant-numeric: tabular-nums; } .ds-row:hover { border-color: #ffffff2a; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Moss card on pine ground; tonal plus border, no shadow.",
+      "html": "<section class=\"ds-card\"><small>Spent</small><b>1'495.82</b></section>",
+      "css": ".ds-card { background: #1f3d2df2; border: 1.5px solid #ffffff14; border-radius: 28px; padding: 20px; color: #f4ecdb; } .ds-card small { display: block; color: #bcd0c0; font: 600 12.5px Nunito, sans-serif; } .ds-card b { display: block; color: #ff9a85; font: 600 23px/1.15 Fredoka, sans-serif; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Moss-raised field on dark; butter border on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Description\">",
+      "css": ".ds-input { background: #2a4c39; border: 2px solid #ffffff17; border-radius: 16px; color: #f4ecdb; padding: 12px 14px; font: 700 15px Nunito, sans-serif; outline: none; } .ds-input::placeholder { color: #bcd0c0; } .ds-input:hover { border-color: #ffffff2a; } .ds-input:focus, .ds-input:focus-visible { border-color: #f3dc8f; }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Floating cream pill nav; the only drop shadow in the system.",
+      "html": "<nav class=\"ds-nav\"><button class=\"on\"><svg viewBox=\"0 0 28 28\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"6\" width=\"18\" height=\"17\" rx=\"5\"/><path d=\"M5 12h18M10 4v4M18 4v4\"/></g></svg>Activity</button><button><svg viewBox=\"0 0 28 28\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M4 9c6 0 7 10 13 10h7M4 19c6 0 7-10 13-10h7\"/></g></svg>Flow</button><button><svg viewBox=\"0 0 28 28\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"14\" cy=\"14\" r=\"9\"/><circle cx=\"14\" cy=\"14\" r=\"4.5\"/></g></svg>Budget</button></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; background: #f4ecdb; border-radius: 26px; padding: 6px; box-shadow: 0 12px 28px -10px #000; } .ds-nav button { flex: 1; display: grid; justify-items: center; gap: 2px; background: transparent; border: 0; border-radius: 20px; padding: 8px 10px; color: #4f5c52; font: 800 11.5px Nunito, sans-serif; cursor: pointer; } .ds-nav svg { width: 26px; height: 26px; } .ds-nav button:hover { color: #1d3a2a; } .ds-nav button.on { background: #2f6b451f; color: #1d3a2a; } .ds-nav button:focus-visible { outline: 2px solid #2f6b45; outline-offset: 2px; }"
+    },
+    {
+      "name": "Mochi Speech Bubble",
+      "kind": "custom",
+      "refersTo": "speech-bubble",
+      "description": "Cream bubble with a bottom-right tail corner; key phrase coloured by Mochi's mood.",
+      "html": "<div class=\"ds-say mad\"><b>Eating Out pushed your fun pool CHF 145.50 over!</b> Can we cook tonight?</div>",
+      "css": ".ds-say { background: #f4ecdb; color: #2b2a22; border-radius: 16px 16px 6px 16px; padding: 9px 13px; font: 800 13.5px/1.3 Nunito, sans-serif; max-width: 260px; } .ds-say b { color: #2f6b45; } .ds-say.mad b { color: #a8392a; } .ds-say.worry b { color: #7a5200; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pocket Garden",
+    "overview": "Flow is a budget kept like a small garden at dusk. The ground is deep pine, the ink is warm cream, and everything the owner touches is a soft, chunky, rounded object: butter and pine buttons with a pressed bottom lip, pastel category tiles with dark-outlined illustrations, cream paper sheets that slide up for logging. Two characters live here and never share a screen: Mochi, a calico cat who peeks over the Activity calendar and says one line about the month, and a potted monstera with a face that sits in every other header.\n\nDensity is phone-first and calm: one 560px column, generous 28px card corners, few lines. Numbers are set large in Fredoka so Spent, Income and Balance read at a glance; everything else is Nunito at heavy weights so small text stays legible on dark green. Watercolour branches with peach flowers sway slowly at the screen edges, behind content, as ambient life rather than decoration to read.\n\nThe world rejects the grey fintech card dashboard: no cool greys, no thin hairline tables, no glassy blur, no sterile line icons for categories.",
+    "keyCharacteristics": [
+      "Two surfaces: dark pine ground for reading, cream paper sheets for doing.",
+      "Chunky, tactile controls with an inset bottom lip instead of drop shadows.",
+      "Category identity carried by pastel tiles with dark-outlined illustrated icons.",
+      "Fredoka for headings and figures, Nunito for everything else.",
+      "Living edges: swaying branches, a bobbing monstera, a mood-driven cat."
+    ],
+    "rules": [
+      { "name": "The One Meaning Rule", "body": "Coral means money out or over, mint means money in or fine, honey means close to the line. Never use them decoratively.", "section": "colors" },
+      { "name": "The Paper Remap Rule", "body": "Inside a cream sheet every signal colour swaps to its deep paper twin and pine takes over butter's role. The variable names stay the same; the sheet redefines them.", "section": "colors" },
+      { "name": "The Butter Is Rare Rule", "body": "Butter marks one action per screen (Quick log on Activity) plus focus and selection. A second butter button is a bug.", "section": "colors" },
+      { "name": "The Round Numbers Rule", "body": "Every money figure the owner reads at a glance is Fredoka; every word around it is Nunito. Never set amounts in Nunito at headline size or labels in Fredoka.", "section": "typography" },
+      { "name": "The Heavy Small Rule", "body": "Small text on pine ground is never lighter than 600: captions at 600, labels, chips, nav and badges at 800. Light weights do not survive dark green.", "section": "typography" },
+      { "name": "The Squish Rule", "body": "Raised means an inset bottom lip on the object itself, never an outer drop shadow. The tab bar is the single floating exception.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep reading surfaces on pine night with moss cards, and put every logging or editing task on a cream paper sheet.",
+      "Do give every category a pastel tile with a dark-outlined illustration (2.4px stroke) or its emoji.",
+      "Do set money figures in Fredoka 600 with tabular numerals, and colour them only by meaning: coral out, mint in.",
+      "Do make pressable objects feel thick with an inset bottom lip (inset 0 -4px or -5px).",
+      "Do keep motion ambient and slow: branches sway 7 to 9s, monstera and happy Mochi bob 3s, and all of it stops under prefers-reduced-motion.",
+      "Do use the monstera in headers and Mochi on Activity, never both on one screen."
+    ],
+    "donts": [
+      "Don't use grey surfaces, thin hairline tables or blurred glass; this is not a fintech card dashboard.",
+      "Don't add outer drop shadows to cards or buttons; the floating tab bar is the only one.",
+      "Don't use butter for more than one action per screen.",
+      "Don't use coral, mint or honey as decoration.",
+      "Don't set small text on the dark ground lighter than weight 600."
+    ]
+  }
+}
